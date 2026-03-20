@@ -8,6 +8,7 @@ class HomeController extends BaseController
 
     public function index(): string
     {
-        return view(self::VIEWS_DIRECTORY . 'index');
+        $this->dataToView['title'] = 'Bem Vindo ao Sistema Escolar';
+        return view(self::VIEWS_DIRECTORY . 'index', $this->dataToView);
     }
 }
