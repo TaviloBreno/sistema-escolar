@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\AttendancesModel;
-use App\Models\DisciplinesModel;
 use App\Models\GradesModel;
 use App\Models\SchoolClassesModel;
 use App\Models\StudentsModel;
@@ -16,7 +15,6 @@ class ReportCardService
     {
         $studentsModel = new StudentsModel();
         $classesModel = new SchoolClassesModel();
-        $disciplinesModel = new DisciplinesModel();
         $gradesModel = new GradesModel();
         $attendancesModel = new AttendancesModel();
 
@@ -27,10 +25,7 @@ class ReportCardService
             return [];
         }
 
-        $disciplines = $disciplinesModel
-            ->where('class_id', $classId)
-            ->orderBy('name', 'ASC')
-            ->findAll();
+        $disciplines = $classesModel->getDisciplinesByClassId($classId);
 
         $gradesByDiscipline = $gradesModel->getIndexedByStudentAndClass($studentId, $classId);
 
