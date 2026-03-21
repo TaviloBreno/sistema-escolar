@@ -19,8 +19,8 @@
                         <div class="numbers">
                             <p class="text-sm mb-0 text-capitalize font-weight-bold">Today's Money</p>
                             <h5 class="font-weight-bolder mb-0">
-                                $53,000
-                                <span class="text-success text-sm font-weight-bolder">+55%</span>
+                                <?= esc((string) ($totalStudents ?? 0)); ?>
+                                <span class="text-success text-sm font-weight-bolder">alunos</span>
                             </h5>
                         </div>
                     </div>
@@ -41,8 +41,8 @@
                         <div class="numbers">
                             <p class="text-sm mb-0 text-capitalize font-weight-bold">Today's Users</p>
                             <h5 class="font-weight-bolder mb-0">
-                                2,300
-                                <span class="text-success text-sm font-weight-bolder">+3%</span>
+                                <?= esc((string) ($totalTeachers ?? 0)); ?>
+                                <span class="text-info text-sm font-weight-bolder">professores</span>
                             </h5>
                         </div>
                     </div>
@@ -63,8 +63,8 @@
                         <div class="numbers">
                             <p class="text-sm mb-0 text-capitalize font-weight-bold">New Clients</p>
                             <h5 class="font-weight-bolder mb-0">
-                                +3,462
-                                <span class="text-danger text-sm font-weight-bolder">-2%</span>
+                                <?= esc((string) ($totalClasses ?? 0)); ?>
+                                <span class="text-warning text-sm font-weight-bolder">turmas</span>
                             </h5>
                         </div>
                     </div>
@@ -85,8 +85,8 @@
                         <div class="numbers">
                             <p class="text-sm mb-0 text-capitalize font-weight-bold">Sales</p>
                             <h5 class="font-weight-bolder mb-0">
-                                $103,430
-                                <span class="text-success text-sm font-weight-bolder">+5%</span>
+                                <?= esc((string) ($totalBooks ?? 0)); ?>
+                                <span class="text-primary text-sm font-weight-bolder">livros</span>
                             </h5>
                         </div>
                     </div>
