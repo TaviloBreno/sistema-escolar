@@ -46,6 +46,11 @@ class StudentsController extends BaseController
         }
 
         $studentData = $this->normalizeStudentData($requestData);
+
+        if (! $this->parentsModel->find($studentData['parent_id'])) {
+            return redirect()->back()->withInput()->with('errors', ['parent_id' => 'Responsavel selecionado e invalido.']);
+        }
+
         $uniqueErrors = $this->getUniqueEnrollmentError($studentData['enrollment']);
 
         if ($uniqueErrors !== []) {
@@ -91,6 +96,11 @@ class StudentsController extends BaseController
         }
 
         $studentData = $this->normalizeStudentData($requestData);
+
+        if (! $this->parentsModel->find($studentData['parent_id'])) {
+            return redirect()->back()->withInput()->with('errors', ['parent_id' => 'Responsavel selecionado e invalido.']);
+        }
+
         $uniqueErrors = $this->getUniqueEnrollmentError($studentData['enrollment'], $id);
 
         if ($uniqueErrors !== []) {
