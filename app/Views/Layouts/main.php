@@ -10,7 +10,7 @@
         <?php echo $this->renderSection('title'); ?>
     </title>
     <!--     Fonts and icons     -->
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <!-- Nucleo Icons -->
     <link href="<?php echo base_url(); ?>assets/css/nucleo-icons.css" rel="stylesheet" />
     <link href="<?php echo base_url(); ?>assets/css/nucleo-svg.css" rel="stylesheet" />
@@ -22,22 +22,114 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
     <style>
+        :root {
+            --school-primary: #0f766e;
+            --school-primary-soft: #14b8a6;
+            --school-accent: #f59e0b;
+            --school-bg: #f3f6fb;
+            --school-surface: #ffffff;
+            --school-text: #1f2937;
+            --school-muted: #6b7280;
+            --school-border: #e5e7eb;
+            --school-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 0% 0%, rgba(20, 184, 166, 0.13), transparent 45%), radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.1), transparent 40%), var(--school-bg);
+            color: var(--school-text);
+        }
+
+        .card {
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            box-shadow: var(--school-shadow);
+            border-radius: 1rem;
+        }
+
+        .navbar-main {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .sidenav {
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            box-shadow: var(--school-shadow);
+        }
+
+        .sidenav .nav-link {
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .sidenav .nav-link:hover {
+            transform: translateX(4px);
+            background: rgba(15, 118, 110, 0.08);
+        }
+
+        .search-group .input-group-text,
+        .search-group .form-control {
+            border-color: rgba(15, 23, 42, 0.12);
+            background: #fff;
+        }
+
+        .search-group .input-group-text {
+            border-top-left-radius: 0.75rem;
+            border-bottom-left-radius: 0.75rem;
+        }
+
+        .search-group .form-control {
+            border-top-right-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+
+        .btn,
+        .form-control,
+        .input-group-text,
+        .table,
+        .card,
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+
+        .table thead th {
+            color: #4b5563 !important;
+            letter-spacing: 0.04em;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(20, 184, 166, 0.08);
+        }
+
+        .sidenav-footer,
+        .fixed-plugin {
+            display: none !important;
+        }
+
         body.dark-mode {
-            background-color: #111827 !important;
-            color: #e5e7eb;
+            --school-bg: #0b1220;
+            --school-surface: #111827;
+            --school-text: #e5e7eb;
+            --school-muted: #9ca3af;
+            --school-border: #334155;
+            --school-shadow: 0 18px 32px rgba(2, 6, 23, 0.45);
+            background: radial-gradient(circle at 0% 0%, rgba(20, 184, 166, 0.2), transparent 42%), radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.2), transparent 36%), var(--school-bg) !important;
+            color: var(--school-text);
         }
 
         body.dark-mode .main-content,
         body.dark-mode .container-fluid,
         body.dark-mode .navbar-main {
-            background-color: #111827 !important;
+            background-color: transparent !important;
         }
 
         body.dark-mode .card,
         body.dark-mode .dropdown-menu,
-        body.dark-mode .sidenav {
-            background-color: #1f2937 !important;
-            color: #e5e7eb !important;
+        body.dark-mode .sidenav,
+        body.dark-mode .navbar-main {
+            background-color: rgba(17, 24, 39, 0.92) !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+            color: var(--school-text) !important;
         }
 
         body.dark-mode .text-dark,
@@ -53,20 +145,29 @@
         body.dark-mode td,
         body.dark-mode th,
         body.dark-mode span {
-            color: #e5e7eb !important;
+            color: var(--school-text) !important;
+        }
+
+        body.dark-mode .text-secondary,
+        body.dark-mode .text-muted {
+            color: var(--school-muted) !important;
         }
 
         body.dark-mode .table {
-            --bs-table-bg: #1f2937;
-            --bs-table-color: #e5e7eb;
-            --bs-table-border-color: #374151;
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--school-text);
+            --bs-table-border-color: #334155;
+        }
+
+        body.dark-mode .table tbody tr:hover {
+            background: rgba(20, 184, 166, 0.14);
         }
 
         body.dark-mode .form-control,
         body.dark-mode .input-group-text {
-            background-color: #111827 !important;
-            border-color: #374151 !important;
-            color: #e5e7eb !important;
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: var(--school-text) !important;
         }
     </style>
 
@@ -326,7 +427,7 @@
                 </nav>
                 <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
                     <div class="ms-md-auto pe-md-3 d-flex align-items-center">
-                        <div class="input-group">
+                        <div class="input-group search-group">
                             <span class="input-group-text text-body"><i class="fas fa-search" aria-hidden="true"></i></span>
                             <input type="text" class="form-control" placeholder="Buscar">
                         </div>
@@ -346,8 +447,8 @@
                         </li>
                         <li class="nav-item d-flex align-items-center ms-3">
                             <a href="javascript:;" class="nav-link text-body font-weight-bold px-0" id="themeToggle">
-                                <i class="fa fa-moon me-sm-1"></i>
-                                <span class="d-sm-inline d-none">Dark mode</span>
+                                <i class="fa fa-moon me-sm-1" id="themeToggleIcon"></i>
+                                <span class="d-sm-inline d-none" id="themeToggleLabel">Dark mode</span>
                             </a>
                         </li>
                         <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
@@ -358,84 +459,6 @@
                                     <i class="sidenav-toggler-line"></i>
                                 </div>
                             </a>
-                        </li>
-                        <li class="nav-item px-3 d-flex align-items-center">
-                            <a href="<?php echo route_to('settings.index'); ?>" class="nav-link text-body p-0">
-                                <i class="fa fa-cog fixed-plugin-button-nav cursor-pointer"></i>
-                            </a>
-                        </li>
-                        <li class="nav-item dropdown pe-2 d-flex align-items-center">
-                            <a href="javascript:;" class="nav-link text-body p-0" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fa fa-bell cursor-pointer"></i>
-                            </a>
-                            <ul class="dropdown-menu  dropdown-menu-end  px-2 py-3 me-sm-n4" aria-labelledby="dropdownMenuButton">
-                                <li class="mb-2">
-                                    <a class="dropdown-item border-radius-md" href="javascript:;">
-                                        <div class="d-flex py-1">
-                                            <div class="my-auto">
-                                                <img src="../assets/img/team-2.jpg" class="avatar avatar-sm  me-3 ">
-                                            </div>
-                                            <div class="d-flex flex-column justify-content-center">
-                                                <h6 class="text-sm font-weight-normal mb-1">
-                                                    <span class="font-weight-bold">New message</span> from Laur
-                                                </h6>
-                                                <p class="text-xs text-secondary mb-0">
-                                                    <i class="fa fa-clock me-1"></i>
-                                                    13 minutes ago
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li class="mb-2">
-                                    <a class="dropdown-item border-radius-md" href="javascript:;">
-                                        <div class="d-flex py-1">
-                                            <div class="my-auto">
-                                                <img src="../assets/img/small-logos/logo-spotify.svg" class="avatar avatar-sm bg-gradient-dark  me-3 ">
-                                            </div>
-                                            <div class="d-flex flex-column justify-content-center">
-                                                <h6 class="text-sm font-weight-normal mb-1">
-                                                    <span class="font-weight-bold">New album</span> by Travis Scott
-                                                </h6>
-                                                <p class="text-xs text-secondary mb-0">
-                                                    <i class="fa fa-clock me-1"></i>
-                                                    1 day
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item border-radius-md" href="javascript:;">
-                                        <div class="d-flex py-1">
-                                            <div class="avatar avatar-sm bg-gradient-secondary  me-3  my-auto">
-                                                <svg width="12px" height="12px" viewBox="0 0 43 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                                    <title>credit-card</title>
-                                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                        <g transform="translate(-2169.000000, -745.000000)" fill="#FFFFFF" fill-rule="nonzero">
-                                                            <g transform="translate(1716.000000, 291.000000)">
-                                                                <g transform="translate(453.000000, 454.000000)">
-                                                                    <path class="color-background" d="M43,10.7482083 L43,3.58333333 C43,1.60354167 41.3964583,0 39.4166667,0 L3.58333333,0 C1.60354167,0 0,1.60354167 0,3.58333333 L0,10.7482083 L43,10.7482083 Z" opacity="0.593633743"></path>
-                                                                    <path class="color-background" d="M0,16.125 L0,32.25 C0,34.2297917 1.60354167,35.8333333 3.58333333,35.8333333 L39.4166667,35.8333333 C41.3964583,35.8333333 43,34.2297917 43,32.25 L43,16.125 L0,16.125 Z M19.7083333,26.875 L7.16666667,26.875 L7.16666667,23.2916667 L19.7083333,23.2916667 L19.7083333,26.875 Z M35.8333333,26.875 L28.6666667,26.875 L28.6666667,23.2916667 L35.8333333,23.2916667 L35.8333333,26.875 Z"></path>
-                                                                </g>
-                                                            </g>
-                                                        </g>
-                                                    </g>
-                                                </svg>
-                                            </div>
-                                            <div class="d-flex flex-column justify-content-center">
-                                                <h6 class="text-sm font-weight-normal mb-1">
-                                                    Payment successfully completed
-                                                </h6>
-                                                <p class="text-xs text-secondary mb-0">
-                                                    <i class="fa fa-clock me-1"></i>
-                                                    2 days
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
-                            </ul>
                         </li>
                     </ul>
                 </div>
@@ -462,16 +485,10 @@
                         <div class="col-lg-6">
                             <ul class="nav nav-footer justify-content-center justify-content-lg-end">
                                 <li class="nav-item">
-                                    <a href="https://www.creative-tim.com" class="nav-link text-muted" target="_blank">Creative Tim</a>
+                                    <span class="nav-link text-muted">Sistema Escolar</span>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="https://www.creative-tim.com/presentation" class="nav-link text-muted" target="_blank">About Us</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="https://creative-tim.com/blog" class="nav-link text-muted" target="_blank">Blog</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="https://www.creative-tim.com/license" class="nav-link pe-0 text-muted" target="_blank">License</a>
+                                    <span class="nav-link pe-0 text-muted">Gestao academica integrada</span>
                                 </li>
                             </ul>
                         </div>
@@ -553,7 +570,10 @@
     <script src="<?php echo base_url(); ?>assets/js/plugins/smooth-scrollbar.min.js"></script>
     <script src="<?php echo base_url(); ?>assets/js/plugins/chartjs.min.js"></script>
     <script>
-        var ctx = document.getElementById("chart-bars").getContext("2d");
+        var chartBarsElement = document.getElementById("chart-bars");
+
+        if (chartBarsElement && typeof Chart !== 'undefined') {
+        var ctx = chartBarsElement.getContext("2d");
 
         new Chart(ctx, {
             type: "bar",
@@ -618,9 +638,13 @@
                 },
             },
         });
+        }
 
 
-        var ctx2 = document.getElementById("chart-line").getContext("2d");
+        var chartLineElement = document.getElementById("chart-line");
+
+        if (chartLineElement && typeof Chart !== 'undefined') {
+        var ctx2 = chartLineElement.getContext("2d");
 
         var gradientStroke1 = ctx2.createLinearGradient(0, 230, 0, 50);
 
@@ -721,6 +745,7 @@
                 },
             },
         });
+        }
     </script>
     <script>
         var win = navigator.platform.indexOf('Win') > -1;
@@ -738,16 +763,32 @@
     <script>
         (function() {
             const toggle = document.getElementById('themeToggle');
+            const toggleIcon = document.getElementById('themeToggleIcon');
+            const toggleLabel = document.getElementById('themeToggleLabel');
             const storageKey = 'school-dark-mode';
+
+            const updateThemeToggle = function(enabled) {
+                if (toggleIcon) {
+                    toggleIcon.classList.remove('fa-moon', 'fa-sun');
+                    toggleIcon.classList.add(enabled ? 'fa-sun' : 'fa-moon');
+                }
+
+                if (toggleLabel) {
+                    toggleLabel.textContent = enabled ? 'Light mode' : 'Dark mode';
+                }
+            };
 
             if (localStorage.getItem(storageKey) === '1') {
                 document.body.classList.add('dark-mode');
             }
 
+            updateThemeToggle(document.body.classList.contains('dark-mode'));
+
             if (toggle) {
                 toggle.addEventListener('click', function() {
                     const enabled = document.body.classList.toggle('dark-mode');
                     localStorage.setItem(storageKey, enabled ? '1' : '0');
+                    updateThemeToggle(enabled);
                 });
             }
 

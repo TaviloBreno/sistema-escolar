@@ -3,8 +3,29 @@
 <?= $this->section('title') ?>Login<?= $this->endSection() ?>
 
 <?= $this->section('main') ?>
-<div class="container d-flex justify-content-center p-5">
-    <div class="card col-12 col-md-5 shadow-sm">
+<style>
+    .login-shell {
+        min-height: 100vh;
+        background: radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.2), transparent 45%), radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.15), transparent 42%), #f3f6fb;
+    }
+
+    .login-card {
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: 0 18px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .login-card .card-title {
+        font-weight: 700;
+    }
+
+    .login-card .form-control {
+        border-radius: 0.75rem;
+    }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center p-4 login-shell">
+    <div class="card col-12 col-md-5 login-card">
         <div class="card-body">
             <h5 class="card-title mb-4">Acesso ao Sistema Escolar</h5>
 
