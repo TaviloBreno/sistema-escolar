@@ -7,7 +7,7 @@
     <style>
         @page {
             size: A4;
-            margin: 1cm;
+            margin: 0.5cm;
         }
 
         * {
@@ -18,8 +18,8 @@
 
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            font-size: 10pt;
-            line-height: 1.4;
+            font-size: 8pt;
+            line-height: 1.25;
             color: #222222;
             background-color: #f4f6f9;
             -webkit-print-color-adjust: exact;
@@ -28,81 +28,81 @@
 
         .print-container {
             background-color: #fff;
-            margin: 20px auto;
+            margin: 0 auto;
             max-width: 210mm;
             min-height: 297mm;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            padding: 15mm;
+            padding: 10mm;
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 3px solid #1D3557;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
+            border-bottom: 2px solid #1D3557;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .logo-section {
             flex-shrink: 0;
-            width: 80px;
+            width: 60px;
             text-align: center;
         }
 
         .logo-section img {
             max-width: 100%;
             height: auto;
-            max-height: 80px;
+            max-height: 60px;
         }
 
         .school-title {
             flex: 1;
             text-align: left;
-            padding-left: 20px;
+            padding-left: 15px;
         }
 
         .school-title h1 {
-            font-size: 18pt;
+            font-size: 14pt;
             font-weight: 700;
             color: #1D3557;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .school-title .subtitle {
-            font-size: 9pt;
+            font-size: 8pt;
             color: #555555;
-            margin: 2px 0;
+            margin: 1px 0;
         }
 
         .document-badge {
             background-color: #1D3557;
             color: white;
-            padding: 4px 12px;
+            padding: 2px 8px;
             border-radius: 4px;
-            font-size: 9pt;
+            font-size: 8pt;
             font-weight: bold;
             display: inline-block;
-            margin-top: 8px;
+            margin-top: 4px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .emission-date {
             flex-shrink: 0;
             text-align: right;
-            font-size: 8pt;
+            font-size: 7pt;
             color: #666666;
-            line-height: 1.4;
+            line-height: 1.3;
         }
 
         .emission-date strong {
             display: block;
-            font-size: 9pt;
+            font-size: 8pt;
             color: #222222;
-            margin-top: 4px;
+            margin-top: 2px;
         }
 
         .content {
@@ -112,26 +112,26 @@
         .student-card {
             border: 1px solid #d1d5db;
             border-radius: 4px;
-            padding: 15px;
-            margin-bottom: 25px;
+            padding: 10px;
+            margin-bottom: 15px;
             background-color: #f8fafc;
         }
 
         .card-title {
-            font-size: 11pt;
+            font-size: 9pt;
             font-weight: 700;
             color: #1D3557;
-            margin-bottom: 15px;
+            margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             border-bottom: 1px solid #d1d5db;
-            padding-bottom: 5px;
+            padding-bottom: 4px;
         }
 
         .info-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px 20px;
+            gap: 6px 15px;
         }
 
         .info-item {
@@ -140,7 +140,7 @@
         }
 
         .info-label {
-            font-size: 8pt;
+            font-size: 7pt;
             font-weight: 700;
             color: #64748b;
             text-transform: uppercase;
@@ -149,7 +149,7 @@
         }
 
         .info-value {
-            font-size: 10pt;
+            font-size: 8.5pt;
             color: #0f172a;
             font-weight: 600;
             word-break: break-word;
@@ -158,14 +158,14 @@
         .summary-boxes {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
+            gap: 10px;
+            margin-bottom: 15px;
         }
 
         .summary-box {
             border: 1px solid #d1d5db;
             background-color: #ffffff;
-            padding: 12px;
+            padding: 8px;
             border-radius: 4px;
             text-align: center;
         }
@@ -187,36 +187,42 @@
         .summary-box.danger .summary-box-value { color: #b91c1c; }
 
         .summary-box-label {
-            font-size: 8pt;
+            font-size: 7pt;
             font-weight: 700;
             color: #64748b;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .summary-box-value {
-            font-size: 14pt;
+            font-size: 11pt;
             font-weight: 700;
             color: #1D3557;
         }
 
         .section-header {
-            font-size: 11pt;
+            font-size: 9pt;
             font-weight: 700;
             color: #1D3557;
             border-bottom: 2px solid #1D3557;
-            padding-bottom: 6px;
-            margin: 20px 0 15px 0;
+            padding-bottom: 4px;
+            margin: 15px 0 10px 0;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .table-wrapper {
-            margin-bottom: 25px;
+            margin-bottom: 15px;
             border: 1px solid #d1d5db;
             border-radius: 4px;
             overflow: hidden;
+            page-break-inside: auto;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
         }
 
         table {
@@ -227,10 +233,10 @@
 
         table thead th {
             background-color: #f1f5f9;
-            padding: 10px 8px;
+            padding: 6px 4px;
             text-align: center;
             font-weight: 700;
-            font-size: 8pt;
+            font-size: 7pt;
             color: #475569;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -243,11 +249,11 @@
         }
 
         table tbody td {
-            padding: 10px 8px;
+            padding: 6px 4px;
             border-bottom: 1px solid #e2e8f0;
             border-right: 1px solid #e2e8f0;
             text-align: center;
-            font-size: 9pt;
+            font-size: 8pt;
             color: #334155;
         }
 
@@ -271,9 +277,9 @@
 
         .badge {
             display: inline-block;
-            padding: 4px 8px;
+            padding: 2px 6px;
             border-radius: 4px;
-            font-size: 8pt;
+            font-size: 7pt;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -301,32 +307,34 @@
             border: 1px solid #d1d5db;
             border-left: 4px solid #1D3557;
             background-color: #f8fafc;
-            padding: 15px;
-            margin: 20px 0;
+            padding: 10px;
+            margin: 15px 0;
             border-radius: 4px;
+            page-break-inside: avoid;
         }
 
         .observations-title {
-            font-size: 10pt;
+            font-size: 9pt;
             font-weight: 700;
             color: #1D3557;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .observations-text {
-            font-size: 9pt;
-            line-height: 1.6;
+            font-size: 8pt;
+            line-height: 1.4;
             color: #334155;
         }
 
         .signatures {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 50px;
-            padding-top: 20px;
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 15px;
+            page-break-inside: avoid;
         }
 
         .signature-line {
@@ -335,15 +343,15 @@
 
         .signature-space {
             border-top: 1px solid #475569;
-            height: 40px;
-            margin-bottom: 8px;
-            width: 80%;
+            height: 30px;
+            margin-bottom: 6px;
+            width: 70%;
             margin-left: auto;
             margin-right: auto;
         }
 
         .signature-name {
-            font-size: 9pt;
+            font-size: 8pt;
             font-weight: 700;
             color: #0f172a;
             text-transform: uppercase;
@@ -351,23 +359,24 @@
         }
 
         .signature-role {
-            font-size: 8pt;
+            font-size: 7pt;
             color: #64748b;
             margin-top: 2px;
         }
 
         .footer {
             border-top: 1px solid #cbd5e1;
-            padding-top: 15px;
-            margin-top: 30px;
+            padding-top: 10px;
+            margin-top: 20px;
             text-align: center;
-            font-size: 8pt;
+            font-size: 7pt;
             color: #64748b;
-            line-height: 1.5;
+            line-height: 1.4;
+            page-break-inside: avoid;
         }
 
         .footer-text {
-            margin: 3px 0;
+            margin: 2px 0;
         }
 
         .download-info {
@@ -389,7 +398,7 @@
                 display: none;
             }
             @page {
-                margin: 1.5cm;
+                margin: 0.5cm;
             }
         }
     </style>
