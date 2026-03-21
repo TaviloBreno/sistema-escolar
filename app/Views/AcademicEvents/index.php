@@ -29,10 +29,10 @@
             <td><span class="badge bg-gradient-info"><?= esc($event->event_type); ?></span></td>
             <td><p class="text-sm mb-0"><?= esc(date('d/m/Y', strtotime((string) $event->event_date))); ?></p></td>
             <td>
-              <a href="<?= route_to('academicEvents.edit', $event->id); ?>" class="btn btn-link text-primary text-xs mb-0">Editar</a>
+              <a href="<?= route_to('academicEvents.edit', $event->id); ?>" class="btn btn-link text-primary text-xs mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
               <form action="<?= route_to('academicEvents.delete', $event->id); ?>" method="post" class="d-inline">
                 <?= csrf_field(); ?>
-                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir este evento?');">Excluir</button>
+                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir este evento?');"><i class="fas fa-trash me-1"></i>Excluir</button>
               </form>
             </td>
           </tr>

@@ -46,11 +46,11 @@
                                         <p class="text-sm mb-0"><?= esc($parent->email); ?></p>
                                     </td>
                                     <td>
-                                        <a href="<?= route_to('parents.show', $parent->id); ?>" class="btn btn-link text-info btn-sm mb-0">Detalhes</a>
-                                        <a href="<?= route_to('parents.edit', $parent->id); ?>" class="btn btn-link text-warning btn-sm mb-0">Editar</a>
+                                        <a href="<?= route_to('parents.show', $parent->id); ?>" class="btn btn-link text-info btn-sm mb-0"><i class="fas fa-eye me-1"></i>Detalhes</a>
+                                        <a href="<?= route_to('parents.edit', $parent->id); ?>" class="btn btn-link text-warning btn-sm mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
                                         <form action="<?= route_to('parents.delete', $parent->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este responsavel?');">
                                             <?= csrf_field(); ?>
-                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0">Excluir</button>
+                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0"><i class="fas fa-trash me-1"></i>Excluir</button>
                                         </form>
                                     </td>
                                 </tr>

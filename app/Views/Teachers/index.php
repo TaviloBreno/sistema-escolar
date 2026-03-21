@@ -41,10 +41,10 @@
                                     <td><p class="text-sm mb-0"><?= esc($teacher->getFormattedCpf()); ?></p></td>
                                     <td><p class="text-sm mb-0"><?= esc($teacher->email); ?></p></td>
                                     <td>
-                                        <a href="<?= route_to('teachers.edit', $teacher->id); ?>" class="btn btn-link text-warning btn-sm mb-0">Editar</a>
+                                        <a href="<?= route_to('teachers.edit', $teacher->id); ?>" class="btn btn-link text-warning btn-sm mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
                                         <form action="<?= route_to('teachers.delete', $teacher->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este professor?');">
                                             <?= csrf_field(); ?>
-                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0">Excluir</button>
+                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0"><i class="fas fa-trash me-1"></i>Excluir</button>
                                         </form>
                                     </td>
                                 </tr>

@@ -41,10 +41,10 @@
                                         <p class="text-xs text-secondary mb-0"><?= esc($student->parent_cpf); ?></p>
                                     </td>
                                     <td>
-                                        <a href="<?= route_to('students.edit', $student->id); ?>" class="btn btn-link text-warning btn-sm mb-0">Editar</a>
+                                        <a href="<?= route_to('students.edit', $student->id); ?>" class="btn btn-link text-warning btn-sm mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
                                         <form action="<?= route_to('students.delete', $student->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este aluno?');">
                                             <?= csrf_field(); ?>
-                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0">Excluir</button>
+                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0"><i class="fas fa-trash me-1"></i>Excluir</button>
                                         </form>
                                     </td>
                                 </tr>

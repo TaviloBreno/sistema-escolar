@@ -85,7 +85,7 @@
                   <td>
                     <form action="<?= route_to('classSchedules.delete', $schedule->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este horario?');">
                       <?= csrf_field(); ?>
-                      <button type="submit" class="btn btn-link text-danger btn-sm mb-0">Excluir</button>
+                      <button type="submit" class="btn btn-link text-danger btn-sm mb-0"><i class="fas fa-trash me-1"></i>Excluir</button>
                     </form>
                   </td>
                 </tr>
