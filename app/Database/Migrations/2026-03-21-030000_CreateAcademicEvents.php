@@ -15,6 +15,10 @@ class CreateAcademicEvents extends Migration
                 'unsigned' => true,
                 'auto_increment' => true,
             ],
+            'code' => [
+                'type' => 'VARCHAR',
+                'constraint' => 10,
+            ],
             'title' => [
                 'type' => 'VARCHAR',
                 'constraint' => 150,
@@ -46,6 +50,7 @@ class CreateAcademicEvents extends Migration
         ]);
 
         $this->forge->addKey('id', true);
+        $this->forge->addUniqueKey('code');
         $this->forge->addKey('event_date');
         $this->forge->createTable('academic_events');
     }

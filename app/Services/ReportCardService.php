@@ -10,6 +10,8 @@ use App\Models\StudentsModel;
 
 class ReportCardService
 {
+    private const TERMS = ['1o Bimestre', '2o Bimestre', '3o Bimestre', '4o Bimestre'];
+
     public function buildByStudentAndClass(int $studentId, int $classId): array
     {
         $studentsModel = new StudentsModel();
@@ -30,19 +32,11 @@ class ReportCardService
             ->orderBy('name', 'ASC')
             ->findAll();
 
-        $grades = $gradesModel
-            ->where('student_id', $studentId)
-            ->where('class_id', $classId)
-            ->findAll();
-
-        $gradesByDiscipline = [];
-        foreach ($grades as $grade) {
-            $gradesByDiscipline[(int) $grade->discipline_id] = $grade;
-        }
+        $gradesByDiscipline = $gradesModel->getIndexedByStudentAndClass($studentId, $classId);
 
         $attendanceRows = $attendancesModel->getAllByStudentId($studentId, $classId);
         $attendanceTotal = count($attendanceRows);
-        $attendancePresent = count(array_filter($attendanceRows, static fn ($row) => $row['present']));
+        $attendancePresent = count(array_filter($attendanceRows, static fn ($row) => (($row->status ?? '') === 'Presente')));
         $attendancePercent = $attendanceTotal > 0 ? round(($attendancePresent / $attendanceTotal) * 100, 2) : 0.0;
 
         $items = [];
@@ -50,18 +44,24 @@ class ReportCardService
         $count = 0;
 
         foreach ($disciplines as $discipline) {
-            $grade = $gradesByDiscipline[(int) $discipline->id] ?? null;
-            $average = 0;
+            $scores = $gradesByDiscipline[(int) $discipline->id] ?? [];
+            $validScores = [];
+            foreach (self::TERMS as $term) {
+                if (isset($scores[$term]) && $scores[$term] !== '' && $scores[$term] !== null) {
+                    $validScores[] = (float) $scores[$term];
+                }
+            }
 
-            if ($grade) {
-                $average = round(((float) $grade->bimester_1 + (float) $grade->bimester_2 + (float) $grade->bimester_3 + (float) $grade->bimester_4) / 4, 2);
+            $average = $validScores !== [] ? round(array_sum($validScores) / count($validScores), 2) : 0.0;
+
+            if ($validScores !== []) {
                 $sum += $average;
                 $count++;
             }
 
             $items[] = [
                 'discipline' => $discipline,
-                'grade' => $grade,
+                'scores' => $scores,
                 'average' => $average,
             ];
         }
