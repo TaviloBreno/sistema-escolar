@@ -21,6 +21,55 @@
     <link id="pagestyle" href="<?php echo base_url(); ?>assets/css/soft-ui-dashboard.css?v=1.0.3" rel="stylesheet" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
+    <style>
+        body.dark-mode {
+            background-color: #111827 !important;
+            color: #e5e7eb;
+        }
+
+        body.dark-mode .main-content,
+        body.dark-mode .container-fluid,
+        body.dark-mode .navbar-main {
+            background-color: #111827 !important;
+        }
+
+        body.dark-mode .card,
+        body.dark-mode .dropdown-menu,
+        body.dark-mode .sidenav {
+            background-color: #1f2937 !important;
+            color: #e5e7eb !important;
+        }
+
+        body.dark-mode .text-dark,
+        body.dark-mode .breadcrumb-item,
+        body.dark-mode .nav-link,
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3,
+        body.dark-mode h4,
+        body.dark-mode h5,
+        body.dark-mode h6,
+        body.dark-mode p,
+        body.dark-mode td,
+        body.dark-mode th,
+        body.dark-mode span {
+            color: #e5e7eb !important;
+        }
+
+        body.dark-mode .table {
+            --bs-table-bg: #1f2937;
+            --bs-table-color: #e5e7eb;
+            --bs-table-border-color: #374151;
+        }
+
+        body.dark-mode .form-control,
+        body.dark-mode .input-group-text {
+            background-color: #111827 !important;
+            border-color: #374151 !important;
+            color: #e5e7eb !important;
+        }
+    </style>
+
     <?php echo $this->renderSection('css'); ?>
 
 </head>
@@ -226,7 +275,10 @@
                 <li class="nav-item">
                     <a class="nav-link" href="<?php echo route_to('settings.index'); ?>">
                         <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                            <i class="fas fa-cog text-dark"></i>
+                            <svg width="12px" height="12px" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                <path class="color-background opacity-6" d="M18.0883333 15.7316667 11.1783333 8.82166667 13.3333333 6.66666667 6.66666667 0 0 6.66666667 6.66666667 13.3333333 8.82166667 11.1783333 15.315 17.6716667" fill="#344767"></path>
+                                <path class="color-background" d="M31.5666667 23.2333333C31.0516667 23.2933333 30.53 23.3333333 30 23.3333333 29.4916667 23.3333333 28.9866667 23.3033333 28.48 23.245L22.4116667 30.7433333 29.9416667 38.2733333C32.2433333 40.575 35.9733333 40.575 38.275 38.2733333 40.5766667 35.9716667 40.5766667 32.2416667 38.275 29.94L31.5666667 23.2333333Z" fill="#344767"></path>
+                            </svg>
                         </div>
                         <span class="nav-link-text ms-1">Configuracoes</span>
                     </a>
@@ -234,7 +286,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="<?php echo url_to('logout'); ?>">
                         <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                            <i class="fas fa-sign-out-alt text-danger"></i>
+                            <svg width="12px" height="12px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                                <path class="color-background" d="M13 4h-7a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h7v-3H7V7h6V4Zm7.586 5.586L18.172 12H12v8h6.172l2.414 2.414L24.999 18l-4.413-4.414ZM28 17h-8v-2h8v2Z" fill="#ef4444"></path>
+                            </svg>
                         </div>
                         <span class="nav-link-text ms-1">Sair</span>
                     </a>
@@ -288,6 +342,12 @@
                             <a href="<?php echo url_to('logout'); ?>" class="nav-link text-danger font-weight-bold px-0">
                                 <i class="fa fa-sign-out-alt me-sm-1"></i>
                                 <span class="d-sm-inline d-none">Sair</span>
+                            </a>
+                        </li>
+                        <li class="nav-item d-flex align-items-center ms-3">
+                            <a href="javascript:;" class="nav-link text-body font-weight-bold px-0" id="themeToggle">
+                                <i class="fa fa-moon me-sm-1"></i>
+                                <span class="d-sm-inline d-none">Dark mode</span>
                             </a>
                         </li>
                         <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
@@ -677,6 +737,20 @@
 
     <script>
         (function() {
+            const toggle = document.getElementById('themeToggle');
+            const storageKey = 'school-dark-mode';
+
+            if (localStorage.getItem(storageKey) === '1') {
+                document.body.classList.add('dark-mode');
+            }
+
+            if (toggle) {
+                toggle.addEventListener('click', function() {
+                    const enabled = document.body.classList.toggle('dark-mode');
+                    localStorage.setItem(storageKey, enabled ? '1' : '0');
+                });
+            }
+
             const alerts = [
                 { message: <?php echo json_encode(session('success')); ?>, style: { background: '#22c55e' } },
                 { message: <?php echo json_encode(session('error')); ?>, style: { background: '#ef4444' } },

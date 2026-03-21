@@ -66,17 +66,6 @@
             </div>
         </div>
     </div>
-    <div class="col-xl-3 col-sm-6 mb-4">
-        <div class="card">
-            <div class="card-body p-3">
-                <p class="text-sm mb-0">Acessos rapidos</p>
-                <a href="<?php echo route_to('students.index'); ?>" class="btn btn-sm btn-outline-primary mb-0"><i class="fas fa-user-graduate me-1"></i>Alunos</a>
-                <a href="<?php echo route_to('enrollments.index'); ?>" class="btn btn-sm btn-outline-secondary mb-0"><i class="fas fa-clipboard-check me-1"></i>Matriculas</a>
-                <a href="<?php echo route_to('settings.index'); ?>" class="btn btn-sm btn-outline-info mb-0 mt-2"><i class="fas fa-cog me-1"></i>Configuracoes</a>
-                <a href="<?php echo url_to('logout'); ?>" class="btn btn-sm btn-outline-danger mb-0 mt-2"><i class="fas fa-sign-out-alt me-1"></i>Sair</a>
-            </div>
-        </div>
-    </div>
 </div>
 
 <div class="row">
