@@ -79,7 +79,7 @@ class GradesController extends BaseController
 
         $this->gradesModel->upsertByStudentClass($studentId, $classId, $grades);
 
-        return redirect()->route('grades.index', ['class_id' => $classId, 'student_id' => $studentId])
+        return redirect()->to(route_to('grades.index') . '?class_id=' . $classId . '&student_id=' . $studentId)
             ->with('success', 'Notas lancadas com sucesso.');
     }
 }

@@ -7,6 +7,9 @@ use App\Controllers\TeachersController;
 use App\Controllers\SchoolClassesController;
 use App\Controllers\DisciplinesController;
 use App\Controllers\ClassSchedulesController;
+use App\Controllers\EnrollmentsController;
+use App\Controllers\AttendancesController;
+use App\Controllers\GradesController;
 use CodeIgniter\Router\RouteCollection;
 
 /**
@@ -66,4 +69,26 @@ $routes->group('class-schedules', static function ($routes) {
 	$routes->get('class/(:num)', [ClassSchedulesController::class, 'index'], ['as' => 'classSchedules.index']);
 	$routes->post('class/(:num)/create', [ClassSchedulesController::class, 'store'], ['as' => 'classSchedules.store']);
 	$routes->post('delete/(:num)', [ClassSchedulesController::class, 'delete'], ['as' => 'classSchedules.delete']);
+});
+
+$routes->group('enrollments', static function ($routes) {
+	$routes->get('/', [EnrollmentsController::class, 'index'], ['as' => 'enrollments.index']);
+	$routes->get('new', [EnrollmentsController::class, 'create'], ['as' => 'enrollments.create']);
+	$routes->post('create', [EnrollmentsController::class, 'store'], ['as' => 'enrollments.store']);
+	$routes->get('show/(:num)', [EnrollmentsController::class, 'show'], ['as' => 'enrollments.show']);
+	$routes->post('renew/(:num)', [EnrollmentsController::class, 'renew'], ['as' => 'enrollments.renew']);
+});
+
+$routes->group('attendances', static function ($routes) {
+	$routes->get('/', [AttendancesController::class, 'index'], ['as' => 'attendances.index']);
+	$routes->get('students-by-class', [AttendancesController::class, 'studentsByClass'], ['as' => 'attendances.studentsByClass']);
+	$routes->post('generate', [AttendancesController::class, 'generate'], ['as' => 'attendances.generate']);
+	$routes->post('update/(:num)', [AttendancesController::class, 'update'], ['as' => 'attendances.update']);
+	$routes->get('pdf', [AttendancesController::class, 'pdf'], ['as' => 'attendances.pdf']);
+});
+
+$routes->group('grades', static function ($routes) {
+	$routes->get('/', [GradesController::class, 'index'], ['as' => 'grades.index']);
+	$routes->get('students-by-class', [GradesController::class, 'studentsByClass'], ['as' => 'grades.studentsByClass']);
+	$routes->post('save', [GradesController::class, 'save'], ['as' => 'grades.save']);
 });

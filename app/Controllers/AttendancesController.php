@@ -118,7 +118,7 @@ class AttendancesController extends BaseController
             }
         }
 
-        return redirect()->route('attendances.index', ['class_id' => $classId, 'student_id' => $studentId, 'month' => $month])
+        return redirect()->to(route_to('attendances.index') . '?class_id=' . $classId . '&student_id=' . $studentId . '&month=' . urlencode($month))
             ->with('success', "Frequencias geradas: {$createdCount} registros.");
     }
 
@@ -152,7 +152,7 @@ class AttendancesController extends BaseController
         $month = (string) ($this->request->getGet('month') ?? date('Y-m'));
 
         if ($classId <= 0 || $studentId <= 0 || ! preg_match('/^\d{4}-\d{2}$/', $month)) {
-            return redirect()->route('attendances.index')->with('error', 'Parametros invalidos para gerar PDF.');
+            return redirect()->to(route_to('attendances.index'))->with('error', 'Parametros invalidos para gerar PDF.');
         }
 
         $student = $this->studentsModel->find($studentId);
