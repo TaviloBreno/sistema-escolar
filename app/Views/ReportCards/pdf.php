@@ -492,7 +492,7 @@
                         <?php foreach ($report['items'] as $item): ?>
                             <?php
                             $disciplineAverage = (float) $item['average'];
-                            $disciplineStatus = ($disciplineAverage >= 7.0 && ((float) ($item['attendance_percent'] ?? 0) >= 75.0)) ? 'Aprovado' : 'Reprovado';
+                            $disciplineStatus = ($disciplineAverage >= 6.0 && ((float) $report['attendance_percent'] >= 75.0)) ? 'Aprovado' : 'Reprovado';
                             $statusClass = $disciplineStatus === 'Aprovado' ? 'badge-approved' : 'badge-failed';
                             $score1 = $item['scores']['1o Bimestre'] ?? '-';
                             $score2 = $item['scores']['2o Bimestre'] ?? '-';
@@ -540,9 +540,9 @@
                 <div class="observations-title">📝 Observações e Recomendações</div>
                 <div class="observations-text">
                     <?php
-                    $avgStatus = ((float) $report['overall_average'] >= 7.0) ? 'excelente desempenho' : (((float) $report['overall_average'] >= 5.0) ? 'desempenho regular' : 'desempenho abaixo do esperado');
+                    $avgStatus = ((float) $report['overall_average'] >= 8.0) ? 'excelente desempenho' : (((float) $report['overall_average'] >= 6.0) ? 'desempenho regular' : 'desempenho abaixo do esperado');
                     $freqStatus = ((float) $report['attendance_percent'] >= 90.0) ? 'presença muito boa' : (((float) $report['attendance_percent'] >= 75.0) ? 'presença adequada' : 'frequência crítica');
-                    $status = ((float) $report['overall_average'] >= 7.0 && ((float) $report['attendance_percent'] >= 75.0)) ? 'aluno encontra-se em situação regular' : 'aluno necessita de atenção';
+                    $status = ((float) $report['overall_average'] >= 6.0 && ((float) $report['attendance_percent'] >= 75.0)) ? 'aluno encontra-se em situação regular' : 'aluno necessita de atenção';
                     ?>
                     <p style="margin-bottom: 8px;">
                         <strong>Desempenho:</strong> O aluno apresenta <?= $avgStatus; ?> com média geral de <?= esc(number_format((float) $report['overall_average'], 2, ',', '.')); ?>.

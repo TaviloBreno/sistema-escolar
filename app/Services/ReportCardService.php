@@ -71,7 +71,7 @@ class ReportCardService
             'attendance_total' => $attendanceTotal,
             'attendance_present' => $attendancePresent,
             'attendance_percent' => $attendancePercent,
-            'status' => $overallAverage >= 7 ? 'Aprovado' : 'Em recuperação',
+            'status' => $overallAverage >= 6 ? 'Aprovado' : 'Em recuperação',
         ];
     }
 }
