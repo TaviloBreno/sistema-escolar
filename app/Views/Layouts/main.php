@@ -19,6 +19,7 @@
     <link href="<?php echo base_url(); ?>assets/css/nucleo-svg.css" rel="stylesheet" />
     <!-- CSS Files -->
     <link id="pagestyle" href="<?php echo base_url(); ?>assets/css/soft-ui-dashboard.css?v=1.0.3" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 
     <?php echo $this->renderSection('css'); ?>
 
@@ -37,7 +38,7 @@
         <div class="collapse navbar-collapse  w-auto  max-height-vh-100 h-100" id="sidenav-collapse-main">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link  active" href="../pages/dashboard.html">
+                    <a class="nav-link  active" href="<?php echo route_to('home'); ?>">
                         <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
                             <svg width="12px" height="12px" viewBox="0 0 45 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                 <title>shop </title>
@@ -54,6 +55,14 @@
                             </svg>
                         </div>
                         <span class="nav-link-text ms-1">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo route_to('parents.index'); ?>">
+                        <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <i class="fas fa-users text-dark"></i>
+                        </div>
+                        <span class="nav-link-text ms-1">Responsaveis</span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -229,10 +238,10 @@
             <div class="container-fluid py-1 px-3">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
-                        <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="javascript:;">Pages</a></li>
-                        <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Dashboard</li>
+                        <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="<?php echo route_to('home'); ?>">Inicio</a></li>
+                        <li class="breadcrumb-item text-sm text-dark active" aria-current="page"><?php echo esc($title ?? 'Dashboard'); ?></li>
                     </ol>
-                    <h6 class="font-weight-bolder mb-0">Dashboard</h6>
+                    <h6 class="font-weight-bolder mb-0"><?php echo esc($title ?? 'Dashboard'); ?></h6>
                 </nav>
                 <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
                     <div class="ms-md-auto pe-md-3 d-flex align-items-center">
@@ -631,6 +640,34 @@
     </script>
     <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
     <script src="<?php echo base_url(); ?>assets/js/soft-ui-dashboard.min.js?v=1.0.3"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <script>
+        (function() {
+            const alerts = [
+                { message: <?php echo json_encode(session('success')); ?>, style: { background: '#22c55e' } },
+                { message: <?php echo json_encode(session('error')); ?>, style: { background: '#ef4444' } },
+                { message: <?php echo json_encode(session('warning')); ?>, style: { background: '#f59e0b' } },
+                { message: <?php echo json_encode(session('info')); ?>, style: { background: '#3b82f6' } },
+            ];
+
+            alerts.forEach(function(alert) {
+                if (!alert.message || typeof Toastify === 'undefined') {
+                    return;
+                }
+
+                Toastify({
+                    text: alert.message,
+                    duration: 4000,
+                    close: true,
+                    gravity: 'top',
+                    position: 'right',
+                    stopOnFocus: true,
+                    style: alert.style,
+                }).showToast();
+            });
+        })();
+    </script>
 
     <?php echo $this->renderSection('js'); ?>
 
