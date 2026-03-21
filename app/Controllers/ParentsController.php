@@ -44,8 +44,10 @@ class ParentsController extends BaseController
 
         $parentData = $this->normalizeParentData($requestData);
 
-        if (! $this->validateUniqueDocumentAndEmail($parentData)) {
-            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        $uniqueErrors = $this->getUniqueDocumentAndEmailErrors($parentData);
+
+        if ($uniqueErrors !== []) {
+            return redirect()->back()->withInput()->with('errors', $uniqueErrors);
         }
 
         $addressData = $this->normalizeAddressData($requestData);
@@ -121,8 +123,10 @@ class ParentsController extends BaseController
 
         $parentData = $this->normalizeParentData($requestData);
 
-        if (! $this->validateUniqueDocumentAndEmail($parentData, $id)) {
-            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        $uniqueErrors = $this->getUniqueDocumentAndEmailErrors($parentData, $id);
+
+        if ($uniqueErrors !== []) {
+            return redirect()->back()->withInput()->with('errors', $uniqueErrors);
         }
 
         $addressData = $this->normalizeAddressData($requestData);
@@ -195,7 +199,7 @@ class ParentsController extends BaseController
         ];
     }
 
-    private function validateUniqueDocumentAndEmail(array $data, ?int $ignoreId = null): bool
+    private function getUniqueDocumentAndEmailErrors(array $data, ?int $ignoreId = null): array
     {
         $cpf = $data['cpf'];
         $email = $data['email'];
@@ -218,13 +222,7 @@ class ParentsController extends BaseController
             $errors['email'] = 'Este e-mail ja esta cadastrado.';
         }
 
-        if ($errors === []) {
-            return true;
-        }
-
-        $this->validator->setErrors($errors);
-
-        return false;
+        return $errors;
     }
 
     private function normalizeParentData(array $data): array
