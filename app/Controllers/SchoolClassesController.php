@@ -67,6 +67,7 @@ class SchoolClassesController extends BaseController
         $this->dataToView['title'] = 'Detalhes da Turma';
         $this->dataToView['class'] = $class;
         $this->dataToView['schedules'] = $this->getClassSchedules($id);
+        $this->dataToView['students'] = $this->classesModel->getStudentsByClassId($id);
 
         return view(self::VIEWS_DIRECTORY . 'show', $this->dataToView);
     }
