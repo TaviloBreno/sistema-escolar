@@ -1,68 +1,111 @@
-# CodeIgniter 4 Application Starter
+# Sistema Escolar
 
-## What is CodeIgniter?
+Aplicacao web para gestao escolar, desenvolvida em PHP com CodeIgniter 4, com foco em cadastro e relacionamento entre responsaveis e alunos.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+Este projeto foi estruturado para demonstrar boas praticas de organizacao em camadas (Controller, Model, Entity, Migration, View), validacoes de negocio e experiencia de uso com feedback visual.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Visao Geral
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+O sistema atende um fluxo administrativo basico:
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- Cadastro de responsaveis com dados pessoais e endereco.
+- Cadastro de alunos vinculados a um responsavel.
+- Operacoes de listagem, criacao, edicao, visualizacao de detalhes e exclusao.
+- Validacoes de formulario no backend (incluindo CPF).
+- Mensagens de sessao com notificacoes visuais (Toastify).
 
-## Installation & updates
+## Stack Tecnologica
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+- PHP 8.1+
+- CodeIgniter 4
+- MySQL/MariaDB
+- Composer
+- Bootstrap (via tema Soft UI Dashboard)
+- JavaScript (fetch API para busca de responsavel)
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## Funcionalidades Implementadas
 
-## Setup
+### Responsaveis
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+- CRUD completo de responsaveis.
+- Cadastro de endereco associado.
+- Validacao de CPF com regra customizada.
+- Validacao de dados de endereco e e-mail unico.
 
-## Important Change with index.php
+### Alunos
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+- CRUD completo de alunos.
+- Vinculo obrigatorio com responsavel.
+- Busca dinamica de responsavel por nome, codigo ou CPF.
+- Validacao de matricula unica.
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## Arquitetura e Padroes
 
-**Please** read the user guide for a better explanation of how CI4 works!
+- Migrations versionadas para controle de esquema do banco.
+- Models com callbacks para sanitizacao e geracao automatica de codigo.
+- Entities para encapsular comportamento de dominio (formatacoes).
+- Controllers enxutos, com validacoes e regras de fluxo.
+- Views organizadas por modulo e formulario reutilizavel.
 
-## Repository Management
+## Estrutura de Modulos
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+- Responsaveis: [app/Controllers/ParentsController.php](app/Controllers/ParentsController.php)
+- Alunos: [app/Controllers/StudentsController.php](app/Controllers/StudentsController.php)
+- Rotas: [app/Config/Routes.php](app/Config/Routes.php)
+- Layout principal: [app/Views/Layouts/main.php](app/Views/Layouts/main.php)
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+## Como Executar Localmente
 
-## Server Requirements
+1. Instale dependencias:
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+```bash
+composer install
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+2. Configure ambiente:
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+- Copie o arquivo `env` para `.env`.
+- Ajuste conexao com banco em `.env`.
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+3. Execute migracoes:
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```bash
+php spark migrate
+```
+
+4. Inicie o servidor local:
+
+```bash
+php spark serve
+```
+
+5. Acesse:
+
+- `http://localhost:8080`
+
+## Qualidade e Boas Praticas
+
+- Validacao de entrada no backend.
+- Integridade referencial via chaves estrangeiras.
+- Uso de soft delete para historico logico.
+- Estrutura preparada para evolucao modular.
+
+## Proximos Passos
+
+- Implementar autenticacao e controle de acesso por perfil.
+- Adicionar filtros e paginacao nas listagens.
+- Criar testes automatizados (unitarios e integracao).
+- Publicar pipeline CI para validacao automatica.
+
+## Valor para Recrutadores
+
+Este repositorio demonstra capacidade de:
+
+- Construir CRUDs completos com regras de negocio.
+- Trabalhar com modelagem relacional e migrations.
+- Estruturar projeto PHP com padrao MVC de forma limpa.
+- Evoluir UX com feedback visual e fluxos orientados ao usuario.
+
+## Licenca
+
+Este projeto utiliza a licenca MIT. Consulte [LICENSE](LICENSE).
