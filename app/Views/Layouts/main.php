@@ -223,6 +223,22 @@
                         <span class="nav-link-text ms-1">Emprestimos</span>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo route_to('settings.index'); ?>">
+                        <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <i class="fas fa-cog text-dark"></i>
+                        </div>
+                        <span class="nav-link-text ms-1">Configuracoes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo url_to('logout'); ?>">
+                        <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <i class="fas fa-sign-out-alt text-danger"></i>
+                        </div>
+                        <span class="nav-link-text ms-1">Sair</span>
+                    </a>
+                </li>
                 
             </ul>
         </div>
@@ -258,14 +274,20 @@
                     <div class="ms-md-auto pe-md-3 d-flex align-items-center">
                         <div class="input-group">
                             <span class="input-group-text text-body"><i class="fas fa-search" aria-hidden="true"></i></span>
-                            <input type="text" class="form-control" placeholder="Type here...">
+                            <input type="text" class="form-control" placeholder="Buscar">
                         </div>
                     </div>
                     <ul class="navbar-nav  justify-content-end">
                         <li class="nav-item d-flex align-items-center">
-                            <a href="javascript:;" class="nav-link text-body font-weight-bold px-0">
-                                <i class="fa fa-user me-sm-1"></i>
-                                <span class="d-sm-inline d-none">Sign In</span>
+                            <a href="<?php echo route_to('settings.index'); ?>" class="nav-link text-body font-weight-bold px-0">
+                                <i class="fa fa-cog me-sm-1"></i>
+                                <span class="d-sm-inline d-none">Configuracoes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item d-flex align-items-center ms-3">
+                            <a href="<?php echo url_to('logout'); ?>" class="nav-link text-danger font-weight-bold px-0">
+                                <i class="fa fa-sign-out-alt me-sm-1"></i>
+                                <span class="d-sm-inline d-none">Sair</span>
                             </a>
                         </li>
                         <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
@@ -278,7 +300,7 @@
                             </a>
                         </li>
                         <li class="nav-item px-3 d-flex align-items-center">
-                            <a href="javascript:;" class="nav-link text-body p-0">
+                            <a href="<?php echo route_to('settings.index'); ?>" class="nav-link text-body p-0">
                                 <i class="fa fa-cog fixed-plugin-button-nav cursor-pointer"></i>
                             </a>
                         </li>

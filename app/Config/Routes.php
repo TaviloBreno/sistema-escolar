@@ -15,6 +15,7 @@ use App\Controllers\AcademicEventsController;
 use App\Controllers\BooksController;
 use App\Controllers\StudentCardsController;
 use App\Controllers\LoansController;
+use App\Controllers\SettingsController;
 use CodeIgniter\Shield\Controllers\MagicLinkController;
 use CodeIgniter\Router\RouteCollection;
 
@@ -142,3 +143,5 @@ $routes->group('loans', ['filter' => 'session'], static function ($routes) {
 	$routes->post('return/(:num)', [LoansController::class, 'returnBook'], ['as' => 'loans.returnBook']);
 	$routes->post('pay-fine/(:num)', [LoansController::class, 'payFine'], ['as' => 'loans.payFine']);
 });
+
+$routes->get('settings', [SettingsController::class, 'index'], ['as' => 'settings.index', 'filter' => 'session']);
