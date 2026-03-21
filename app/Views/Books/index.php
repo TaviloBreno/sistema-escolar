@@ -29,10 +29,10 @@
             <td><p class="text-sm mb-0"><?= esc($book->author); ?></p></td>
             <td><p class="text-sm mb-0"><?= esc($book->available_copies); ?>/<?= esc($book->total_copies); ?></p></td>
             <td>
-              <a href="<?= route_to('books.edit', $book->id); ?>" class="btn btn-link text-primary text-xs mb-0">Editar</a>
+              <a href="<?= route_to('books.edit', $book->id); ?>" class="btn btn-link text-primary text-xs mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
               <form action="<?= route_to('books.delete', $book->id); ?>" method="post" class="d-inline">
                 <?= csrf_field(); ?>
-                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir este livro?');">Excluir</button>
+                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir este livro?');"><i class="fas fa-trash me-1"></i>Excluir</button>
               </form>
             </td>
           </tr>

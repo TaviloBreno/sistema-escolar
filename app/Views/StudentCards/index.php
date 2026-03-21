@@ -29,10 +29,10 @@
             <td><p class="text-sm mb-0"><?= esc(date('d/m/Y', strtotime((string) $card->expires_at))); ?></p></td>
             <td><span class="badge bg-gradient-<?= $card->status === 'Ativa' ? 'success' : 'secondary'; ?>"><?= esc($card->status); ?></span></td>
             <td>
-              <a href="<?= route_to('studentCards.edit', $card->id); ?>" class="btn btn-link text-primary text-xs mb-0">Editar</a>
+              <a href="<?= route_to('studentCards.edit', $card->id); ?>" class="btn btn-link text-primary text-xs mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
               <form action="<?= route_to('studentCards.delete', $card->id); ?>" method="post" class="d-inline">
                 <?= csrf_field(); ?>
-                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir esta carteirinha?');">Excluir</button>
+                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir esta carteirinha?');"><i class="fas fa-trash me-1"></i>Excluir</button>
               </form>
             </td>
           </tr>

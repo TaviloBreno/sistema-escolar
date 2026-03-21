@@ -36,13 +36,13 @@
               <?php if ($loan->status === 'Aberto'): ?>
                 <form action="<?= route_to('loans.returnBook', $loan->id); ?>" method="post" class="d-inline">
                   <?= csrf_field(); ?>
-                  <button type="submit" class="btn btn-link text-primary text-xs mb-0">Registrar devolucao</button>
+                  <button type="submit" class="btn btn-link text-primary text-xs mb-0"><i class="fas fa-undo me-1"></i>Registrar devolucao</button>
                 </form>
               <?php endif; ?>
               <?php if ($loan->status === 'Devolvido' && (float) $loan->fine_amount > 0 && empty($loan->fine_paid_at)): ?>
                 <form action="<?= route_to('loans.payFine', $loan->id); ?>" method="post" class="d-inline">
                   <?= csrf_field(); ?>
-                  <button type="submit" class="btn btn-link text-danger text-xs mb-0">Marcar multa paga</button>
+                  <button type="submit" class="btn btn-link text-danger text-xs mb-0"><i class="fas fa-money-bill-wave me-1"></i>Marcar multa paga</button>
                 </form>
               <?php endif; ?>
             </td>
