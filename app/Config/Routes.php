@@ -3,6 +3,7 @@
 use App\Controllers\HomeController;
 use App\Controllers\ParentsController;
 use App\Controllers\StudentsController;
+use App\Controllers\TeachersController;
 use CodeIgniter\Router\RouteCollection;
 
 /**
@@ -28,4 +29,13 @@ $routes->group('students', static function ($routes) {
 	$routes->post('update/(:num)', [StudentsController::class, 'update'], ['as' => 'students.update']);
 	$routes->post('delete/(:num)', [StudentsController::class, 'delete'], ['as' => 'students.delete']);
 	$routes->get('search-parent', [StudentsController::class, 'searchParent'], ['as' => 'students.searchParent']);
+});
+
+$routes->group('teachers', static function ($routes) {
+	$routes->get('/', [TeachersController::class, 'index'], ['as' => 'teachers.index']);
+	$routes->get('new', [TeachersController::class, 'create'], ['as' => 'teachers.create']);
+	$routes->post('create', [TeachersController::class, 'store'], ['as' => 'teachers.store']);
+	$routes->get('edit/(:num)', [TeachersController::class, 'edit'], ['as' => 'teachers.edit']);
+	$routes->post('update/(:num)', [TeachersController::class, 'update'], ['as' => 'teachers.update']);
+	$routes->post('delete/(:num)', [TeachersController::class, 'delete'], ['as' => 'teachers.delete']);
 });
