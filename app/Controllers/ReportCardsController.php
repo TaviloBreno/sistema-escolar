@@ -65,9 +65,17 @@ class ReportCardsController extends BaseController
             return redirect()->route('reportCards.index')->with('error', 'Boletim nao encontrado.');
         }
 
+        $schoolInfo = [
+            'name' => env('APP_NAME', 'COLÉGIOTEMPLÁRIO'),
+            'cnpj' => '00.000.000/0000-00',
+            'phone' => '(XX) XXXX-XXXX',
+            'address' => 'Endereço da Escola',
+        ];
+
         $html = view(self::VIEWS_DIRECTORY . 'pdf', [
             'report' => $report,
             'logoPath' => FCPATH . 'assets/img/logo-ct.png',
+            'schoolInfo' => $schoolInfo,
         ]);
 
         $options = new Options();

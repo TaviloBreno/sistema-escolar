@@ -26,15 +26,22 @@
       <div class="col-md-4 d-flex gap-2">
         <button type="submit" class="btn bg-gradient-primary mb-0">Exibir boletim</button>
       </div>
+      <input type="hidden" id="classIdPdf" value="<?= esc($selectedClassId); ?>">
+      <input type="hidden" id="studentIdPdf" value="<?= esc($selectedStudentId); ?>"
     </form>
   </div>
 </div>
 
 <?php if (! empty($report)): ?>
 <div class="card">
-  <div class="card-header pb-0">
-    <h6 class="mb-1">Boletim de <?= esc($report['student']->name); ?></h6>
-    <p class="text-sm mb-0">Turma: <?= esc($report['class']->name); ?> | Media geral: <strong><?= esc(number_format((float) $report['overall_average'], 2, ',', '.')); ?></strong> | Frequencia: <strong><?= esc(number_format((float) $report['attendance_percent'], 2, ',', '.')); ?>%</strong> | Situacao: <strong><?= esc($report['status']); ?></strong></p>
+  <div class="card-header pb-0 d-flex justify-content-between align-items-center">
+    <div>
+      <h6 class="mb-1">Boletim de <?= esc($report['student']->name); ?></h6>
+      <p class="text-sm mb-0">Turma: <?= esc($report['class']->name); ?> | Media geral: <strong><?= esc(number_format((float) $report['overall_average'], 2, ',', '.')); ?></strong> | Frequencia: <strong><?= esc(number_format((float) $report['attendance_percent'], 2, ',', '.')); ?>%</strong> | Situacao: <strong><?= esc($report['status']); ?></strong></p>
+    </div>
+    <button type="button" class="btn btn-sm bg-gradient-success mb-0" onclick="gerarPDF()">
+      <i class="fas fa-file-pdf"></i> Gerar PDF
+    </button>
   </div>
   <div class="card-body px-0 pt-0 pb-2">
     <div class="table-responsive p-0">
@@ -98,5 +105,21 @@
     });
   });
 })();
+
+function gerarPDF() {
+  const classId = document.getElementById('classIdPdf').value;
+  const studentId = document.getElementById('studentIdPdf').value;
+
+  if (!classId || !studentId) {
+    alert('Selecione uma turma e um aluno para gerar o PDF');
+    return;
+  }
+
+  const url = new URL('<?= route_to('reportCards.pdf'); ?>', window.location.origin);
+  url.searchParams.set('class_id', classId);
+  url.searchParams.set('student_id', studentId);
+
+  window.open(url.toString(), '_blank');
+}
 </script>
 <?php echo $this->endSection(); ?>
