@@ -21,7 +21,8 @@
         <tbody>
           <?php if (empty($books)): ?>
             <tr><td colspan="5" class="text-center py-4">Nenhum livro cadastrado.</td></tr>
-          <?php endif; ?>
+          <?php
+endif; ?>
           <?php foreach ($books as $book): ?>
           <tr>
             <td><p class="text-sm mb-0 ms-3"><?= esc($book->code); ?></p></td>
@@ -29,14 +30,17 @@
             <td><p class="text-sm mb-0"><?= esc($book->author); ?></p></td>
             <td><p class="text-sm mb-0"><?= esc($book->available_copies); ?>/<?= esc($book->total_copies); ?></p></td>
             <td>
-              <a href="<?= route_to('books.edit', $book->id); ?>" class="btn btn-link text-primary text-xs mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
-              <form action="<?= route_to('books.delete', $book->id); ?>" method="post" class="d-inline">
-                <?= csrf_field(); ?>
-                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir este livro?');"><i class="fas fa-trash me-1"></i>Excluir</button>
-              </form>
+              <div class="actions-cell">
+                <a href="<?= route_to('books.edit', $book->id); ?>" class="btn-action-icon text-warning" title="Editar"><i class="fas fa-pen"></i></a>
+                <form action="<?= route_to('books.delete', $book->id); ?>" method="post" class="d-inline">
+                  <?= csrf_field(); ?>
+                  <button type="submit" class="btn-action-icon text-danger" title="Excluir" onclick="return confirm('Excluir este livro?');"><i class="fas fa-trash"></i></button>
+                </form>
+              </div>
             </td>
           </tr>
-          <?php endforeach; ?>
+          <?php
+endforeach; ?>
         </tbody>
       </table>
     </div>

@@ -21,22 +21,26 @@
         <tbody>
           <?php if (empty($events)): ?>
             <tr><td colspan="5" class="text-center py-4">Nenhum evento cadastrado.</td></tr>
-          <?php endif; ?>
+          <?php
+endif; ?>
           <?php foreach ($events as $event): ?>
           <tr>
             <td><p class="text-sm mb-0 ms-3"><?= esc($event->code); ?></p></td>
             <td><p class="text-sm mb-0"><?= esc($event->title); ?></p></td>
             <td><span class="badge bg-gradient-info"><?= esc($event->event_type); ?></span></td>
-            <td><p class="text-sm mb-0"><?= esc(date('d/m/Y', strtotime((string) $event->event_date))); ?></p></td>
+            <td><p class="text-sm mb-0"><?= esc(date('d/m/Y', strtotime((string)$event->event_date))); ?></p></td>
             <td>
-              <a href="<?= route_to('academicEvents.edit', $event->id); ?>" class="btn btn-link text-primary text-xs mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
-              <form action="<?= route_to('academicEvents.delete', $event->id); ?>" method="post" class="d-inline">
-                <?= csrf_field(); ?>
-                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir este evento?');"><i class="fas fa-trash me-1"></i>Excluir</button>
-              </form>
+              <div class="actions-cell">
+                <a href="<?= route_to('academicEvents.edit', $event->id); ?>" class="btn-action-icon text-warning" title="Editar"><i class="fas fa-pen"></i></a>
+                <form action="<?= route_to('academicEvents.delete', $event->id); ?>" method="post" class="d-inline">
+                  <?= csrf_field(); ?>
+                  <button type="submit" class="btn-action-icon text-danger" title="Excluir" onclick="return confirm('Excluir este evento?');"><i class="fas fa-trash"></i></button>
+                </form>
+              </div>
             </td>
           </tr>
-          <?php endforeach; ?>
+          <?php
+endforeach; ?>
         </tbody>
       </table>
     </div>

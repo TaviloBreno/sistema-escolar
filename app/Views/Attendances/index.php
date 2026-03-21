@@ -13,8 +13,9 @@
             <select name="class_id" id="class_id" class="form-control" required>
               <option value="">Selecione</option>
               <?php foreach ($classes as $class): ?>
-                <option value="<?= esc($class->id); ?>" <?= (int)$selectedClassId === (int)$class->id ? 'selected' : ''; ?>><?= esc($class->name); ?> (<?= esc($class->school_year); ?>)</option>
-              <?php endforeach; ?>
+                <option value="<?= esc($class->id); ?>" <?=(int)$selectedClassId === (int)$class->id ? 'selected' : ''; ?>><?= esc($class->name); ?> (<?= esc($class->school_year); ?>)</option>
+              <?php
+endforeach; ?>
             </select>
           </div>
           <div class="col-lg-4">
@@ -22,8 +23,9 @@
             <select name="student_id" id="student_id" class="form-control" required>
               <option value="">Selecione</option>
               <?php foreach ($students as $student): ?>
-                <option value="<?= esc($student->id); ?>" <?= (int)$selectedStudentId === (int)$student->id ? 'selected' : ''; ?>><?= esc($student->name); ?></option>
-              <?php endforeach; ?>
+                <option value="<?= esc($student->id); ?>" <?=(int)$selectedStudentId === (int)$student->id ? 'selected' : ''; ?>><?= esc($student->name); ?></option>
+              <?php
+endforeach; ?>
             </select>
           </div>
           <div class="col-lg-2">
@@ -43,8 +45,9 @@
       <div class="card-header pb-0 d-flex justify-content-between align-items-center">
         <h6 class="mb-0">Registros de frequencia</h6>
         <?php if ((int)$selectedClassId > 0 && (int)$selectedStudentId > 0): ?>
-          <a class="btn btn-sm btn-outline-primary mb-0" href="<?= route_to('attendances.pdf'); ?>?class_id=<?= (int)$selectedClassId; ?>&student_id=<?= (int)$selectedStudentId; ?>&month=<?= esc($month); ?>" target="_blank">PDF</a>
-        <?php endif; ?>
+          <a class="btn btn-sm btn-outline-primary mb-0" href="<?= route_to('attendances.pdf'); ?>?class_id=<?=(int)$selectedClassId; ?>&student_id=<?=(int)$selectedStudentId; ?>&month=<?= esc($month); ?>" target="_blank">PDF</a>
+        <?php
+endif; ?>
       </div>
       <div class="card-body px-0 pt-0 pb-2">
         <div class="table-responsive p-0">
@@ -61,7 +64,8 @@
             <tbody>
               <?php if (empty($attendances)): ?>
                 <tr><td colspan="5" class="text-center py-4">Nenhuma frequencia para os filtros informados.</td></tr>
-              <?php endif; ?>
+              <?php
+endif; ?>
               <?php foreach ($attendances as $attendance): ?>
                 <tr>
                   <td><p class="text-sm mb-0 ms-3"><?= esc($attendance->reference_date); ?></p></td>
@@ -78,11 +82,12 @@
                       <input type="text" name="notes" class="form-control form-control-sm" value="<?= esc($attendance->notes ?? ''); ?>">
                   </td>
                   <td>
-                      <button type="submit" class="btn btn-link text-success btn-sm mb-0">Atualizar</button>
+                      <button type="submit" class="btn-action-icon text-success" title="Atualizar"><i class="fas fa-check"></i></button>
                     </form>
                   </td>
                 </tr>
-              <?php endforeach; ?>
+              <?php
+endforeach; ?>
             </tbody>
           </table>
         </div>
