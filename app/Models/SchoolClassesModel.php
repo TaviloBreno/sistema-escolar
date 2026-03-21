@@ -7,13 +7,13 @@ use App\Models\Basic\AppModel;
 
 class SchoolClassesModel extends AppModel
 {
-    protected $table            = 'school_classes';
-    protected $primaryKey       = 'id';
+    protected $table = 'school_classes';
+    protected $primaryKey = 'id';
     protected $useAutoIncrement = true;
-    protected $returnType       = SchoolClassEntity::class;
-    protected $useSoftDeletes   = true;
-    protected $protectFields    = true;
-    protected $allowedFields    = [
+    protected $returnType = SchoolClassEntity::class;
+    protected $useSoftDeletes = true;
+    protected $protectFields = true;
+    protected $allowedFields = [
         'code',
         'name',
         'school_year',
@@ -25,19 +25,19 @@ class SchoolClassesModel extends AppModel
     protected bool $updateOnlyChanged = false;
 
     protected $useTimestamps = true;
-    protected $dateFormat    = 'datetime';
-    protected $createdField  = 'created_at';
-    protected $updatedField  = 'updated_at';
-    protected $deletedField  = 'deleted_at';
+    protected $dateFormat = 'datetime';
+    protected $createdField = 'created_at';
+    protected $updatedField = 'updated_at';
+    protected $deletedField = 'deleted_at';
 
     protected $allowCallbacks = true;
-    protected $beforeInsert   = ['setCode', 'scapeData'];
-    protected $beforeUpdate   = ['scapeData'];
+    protected $beforeInsert = ['setCode', 'scapeData'];
+    protected $beforeUpdate = ['scapeData'];
 
     public function getStudentsByClassId(int $classId): array
     {
         return $this->db->table('enrollments')
-            ->select('students.id, students.name, students.code')
+            ->select('students.id, students.name, students.code, students.enrollment')
             ->join('students', 'students.id = enrollments.student_id')
             ->where('enrollments.school_class_id', $classId)
             ->where('enrollments.status !=', 'Cancelada')
