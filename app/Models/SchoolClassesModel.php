@@ -33,4 +33,28 @@ class SchoolClassesModel extends AppModel
     protected $allowCallbacks = true;
     protected $beforeInsert   = ['setCode', 'scapeData'];
     protected $beforeUpdate   = ['scapeData'];
+
+    public function getStudentsByClassId(int $classId): array
+    {
+        return $this->db->table('enrollments')
+            ->select('students.id, students.name, students.code')
+            ->join('students', 'students.id = enrollments.student_id')
+            ->where('enrollments.school_class_id', $classId)
+            ->where('enrollments.status !=', 'Cancelada')
+            ->orderBy('students.name', 'ASC')
+            ->get()
+            ->getResult();
+    }
+
+    public function getDisciplinesByClassId(int $classId): array
+    {
+        return $this->db->table('class_schedules')
+            ->distinct()
+            ->select('disciplines.id, disciplines.name')
+            ->join('disciplines', 'disciplines.id = class_schedules.discipline_id')
+            ->where('class_schedules.school_class_id', $classId)
+            ->orderBy('disciplines.name', 'ASC')
+            ->get()
+            ->getResult();
+    }
 }
