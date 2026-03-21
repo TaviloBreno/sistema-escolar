@@ -25,4 +25,24 @@ abstract class AppModel extends Model
     {
         return esc($data);
     }
+
+    protected function setCode(array $data) : array
+    {
+        if(!isset($data['data'])){
+            return $data;
+        }
+
+        do{
+            $length = 10;
+            $characters = '0123456789';
+            $code = '';
+            for ($i = 0; $i < $length; $i++) {
+                $code .= $characters[mt_rand(0, strlen($characters) - 1)];
+            }
+        }while($this->where('code', $code)->first());
+
+        $data['data']['code'] = $code;
+
+        return $data;
+    }
 }
