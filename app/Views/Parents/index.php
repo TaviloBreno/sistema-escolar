@@ -29,7 +29,8 @@
                                 <tr>
                                     <td colspan="5" class="text-center py-4">Nenhum responsavel cadastrado.</td>
                                 </tr>
-                            <?php endif; ?>
+                            <?php
+endif; ?>
 
                             <?php foreach ($parents as $parent): ?>
                                 <tr>
@@ -46,15 +47,18 @@
                                         <p class="text-sm mb-0"><?= esc($parent->email); ?></p>
                                     </td>
                                     <td>
-                                        <a href="<?= route_to('parents.show', $parent->id); ?>" class="btn btn-link text-info btn-sm mb-0"><i class="fas fa-eye me-1"></i>Detalhes</a>
-                                        <a href="<?= route_to('parents.edit', $parent->id); ?>" class="btn btn-link text-warning btn-sm mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
-                                        <form action="<?= route_to('parents.delete', $parent->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este responsavel?');">
-                                            <?= csrf_field(); ?>
-                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0"><i class="fas fa-trash me-1"></i>Excluir</button>
-                                        </form>
+                                        <div class="actions-cell">
+                                            <a href="<?= route_to('parents.show', $parent->id); ?>" class="btn-action-icon text-info" title="Detalhes"><i class="fas fa-eye"></i></a>
+                                            <a href="<?= route_to('parents.edit', $parent->id); ?>" class="btn-action-icon text-warning" title="Editar"><i class="fas fa-pen"></i></a>
+                                            <form action="<?= route_to('parents.delete', $parent->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este responsavel?');">
+                                                <?= csrf_field(); ?>
+                                                <button type="submit" class="btn-action-icon text-danger" title="Excluir"><i class="fas fa-trash"></i></button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
-                            <?php endforeach; ?>
+                            <?php
+endforeach; ?>
                         </tbody>
                     </table>
                 </div>

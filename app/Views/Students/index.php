@@ -29,7 +29,8 @@
                                 <tr>
                                     <td colspan="5" class="text-center py-4">Nenhum aluno cadastrado.</td>
                                 </tr>
-                            <?php endif; ?>
+                            <?php
+endif; ?>
 
                             <?php foreach ($students as $student): ?>
                                 <tr>
@@ -41,14 +42,17 @@
                                         <p class="text-xs text-secondary mb-0"><?= esc($student->parent_cpf); ?></p>
                                     </td>
                                     <td>
-                                        <a href="<?= route_to('students.edit', $student->id); ?>" class="btn btn-link text-warning btn-sm mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
-                                        <form action="<?= route_to('students.delete', $student->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este aluno?');">
-                                            <?= csrf_field(); ?>
-                                            <button type="submit" class="btn btn-link text-danger btn-sm mb-0"><i class="fas fa-trash me-1"></i>Excluir</button>
-                                        </form>
+                                        <div class="actions-cell">
+                                            <a href="<?= route_to('students.edit', $student->id); ?>" class="btn-action-icon text-warning" title="Editar"><i class="fas fa-pen"></i></a>
+                                            <form action="<?= route_to('students.delete', $student->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este aluno?');">
+                                                <?= csrf_field(); ?>
+                                                <button type="submit" class="btn-action-icon text-danger" title="Excluir"><i class="fas fa-trash"></i></button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
-                            <?php endforeach; ?>
+                            <?php
+endforeach; ?>
                         </tbody>
                     </table>
                 </div>

@@ -21,22 +21,26 @@
         <tbody>
           <?php if (empty($cards)): ?>
             <tr><td colspan="5" class="text-center py-4">Nenhuma carteirinha cadastrada.</td></tr>
-          <?php endif; ?>
+          <?php
+endif; ?>
           <?php foreach ($cards as $card): ?>
           <tr>
             <td><p class="text-sm mb-0 ms-3"><?= esc($card->code); ?></p></td>
             <td><p class="text-sm mb-0"><?= esc($card->student_name); ?></p></td>
-            <td><p class="text-sm mb-0"><?= esc(date('d/m/Y', strtotime((string) $card->expires_at))); ?></p></td>
+            <td><p class="text-sm mb-0"><?= esc(date('d/m/Y', strtotime((string)$card->expires_at))); ?></p></td>
             <td><span class="badge bg-gradient-<?= $card->status === 'Ativa' ? 'success' : 'secondary'; ?>"><?= esc($card->status); ?></span></td>
             <td>
-              <a href="<?= route_to('studentCards.edit', $card->id); ?>" class="btn btn-link text-primary text-xs mb-0"><i class="fas fa-pen me-1"></i>Editar</a>
-              <form action="<?= route_to('studentCards.delete', $card->id); ?>" method="post" class="d-inline">
-                <?= csrf_field(); ?>
-                <button type="submit" class="btn btn-link text-danger text-xs mb-0" onclick="return confirm('Excluir esta carteirinha?');"><i class="fas fa-trash me-1"></i>Excluir</button>
-              </form>
+              <div class="actions-cell">
+                <a href="<?= route_to('studentCards.edit', $card->id); ?>" class="btn-action-icon text-warning" title="Editar"><i class="fas fa-pen"></i></a>
+                <form action="<?= route_to('studentCards.delete', $card->id); ?>" method="post" class="d-inline">
+                  <?= csrf_field(); ?>
+                  <button type="submit" class="btn-action-icon text-danger" title="Excluir" onclick="return confirm('Excluir esta carteirinha?');"><i class="fas fa-trash"></i></button>
+                </form>
+              </div>
             </td>
           </tr>
-          <?php endforeach; ?>
+          <?php
+endforeach; ?>
         </tbody>
       </table>
     </div>

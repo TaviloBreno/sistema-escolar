@@ -15,7 +15,8 @@
               <option value="">Selecione</option>
               <?php foreach ($disciplines as $discipline): ?>
                 <option value="<?= esc($discipline->id); ?>" <?= old('discipline_id') == $discipline->id ? 'selected' : ''; ?>><?= esc($discipline->name); ?></option>
-              <?php endforeach; ?>
+              <?php
+endforeach; ?>
             </select>
           </div>
           <div class="mb-3">
@@ -24,16 +25,18 @@
               <option value="">Selecione</option>
               <?php foreach ($teachers as $teacher): ?>
                 <option value="<?= esc($teacher->id); ?>" <?= old('teacher_id') == $teacher->id ? 'selected' : ''; ?>><?= esc($teacher->name); ?></option>
-              <?php endforeach; ?>
+              <?php
+endforeach; ?>
             </select>
           </div>
           <div class="mb-3">
             <label class="form-label" for="weekday">Dia da semana</label>
             <select name="weekday" id="weekday" class="form-control <?= isset($errors['weekday']) ? 'is-invalid' : ''; ?>" required>
               <option value="">Selecione</option>
-              <?php foreach (['Segunda','Terca','Quarta','Quinta','Sexta','Sabado'] as $day): ?>
+              <?php foreach (['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta', 'Sabado'] as $day): ?>
                 <option value="<?= $day; ?>" <?= old('weekday') === $day ? 'selected' : ''; ?>><?= $day; ?></option>
-              <?php endforeach; ?>
+              <?php
+endforeach; ?>
             </select>
           </div>
           <div class="row">
@@ -48,7 +51,8 @@
           </div>
           <?php if (!empty($errors)): ?>
             <div class="alert alert-danger text-white py-2"><?= esc(reset($errors)); ?></div>
-          <?php endif; ?>
+          <?php
+endif; ?>
           <div class="d-flex justify-content-between">
             <a href="<?= route_to('classes.show', $class->id); ?>" class="btn btn-light mb-0">Voltar</a>
             <button type="submit" class="btn bg-gradient-primary mb-0">Salvar horario</button>
@@ -75,7 +79,8 @@
             <tbody>
               <?php if (empty($schedules)): ?>
                 <tr><td colspan="5" class="text-center py-4">Nenhum horario cadastrado.</td></tr>
-              <?php endif; ?>
+              <?php
+endif; ?>
               <?php foreach ($schedules as $schedule): ?>
                 <tr>
                   <td><p class="text-sm mb-0 ms-3"><?= esc($schedule->weekday); ?></p></td>
@@ -83,13 +88,16 @@
                   <td><p class="text-sm mb-0"><?= esc($schedule->discipline_name); ?></p></td>
                   <td><p class="text-sm mb-0"><?= esc($schedule->teacher_name); ?></p></td>
                   <td>
-                    <form action="<?= route_to('classSchedules.delete', $schedule->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este horario?');">
-                      <?= csrf_field(); ?>
-                      <button type="submit" class="btn btn-link text-danger btn-sm mb-0"><i class="fas fa-trash me-1"></i>Excluir</button>
-                    </form>
+                    <div class="actions-cell">
+                      <form action="<?= route_to('classSchedules.delete', $schedule->id); ?>" method="post" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este horario?');">
+                        <?= csrf_field(); ?>
+                        <button type="submit" class="btn-action-icon text-danger" title="Excluir"><i class="fas fa-trash"></i></button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
-              <?php endforeach; ?>
+              <?php
+endforeach; ?>
             </tbody>
           </table>
         </div>

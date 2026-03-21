@@ -15,7 +15,7 @@
     <link href="<?php echo base_url(); ?>assets/css/nucleo-icons.css" rel="stylesheet" />
     <link href="<?php echo base_url(); ?>assets/css/nucleo-svg.css" rel="stylesheet" />
     <!-- Font Awesome Icons -->
-    <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="<?php echo base_url(); ?>assets/css/nucleo-svg.css" rel="stylesheet" />
     <!-- CSS Files -->
     <link id="pagestyle" href="<?php echo base_url(); ?>assets/css/soft-ui-dashboard.css?v=1.0.3" rel="stylesheet" />
@@ -169,6 +169,71 @@
             border-color: #334155 !important;
             color: var(--school-text) !important;
         }
+
+        /* ── Icon action buttons ── */
+        .btn-action-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            font-size: .85rem;
+            cursor: pointer;
+            transition: all .2s ease;
+            padding: 0;
+            text-decoration: none;
+        }
+
+        .btn-action-icon:hover {
+            transform: scale(1.18);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+        }
+
+        .btn-action-icon i { color: inherit !important; }
+
+        .btn-action-icon.text-warning  { color: #f59e0b !important; }
+        .btn-action-icon.text-danger   { color: #ef4444 !important; }
+        .btn-action-icon.text-info     { color: #3b82f6 !important; }
+        .btn-action-icon.text-primary  { color: #0f766e !important; }
+        .btn-action-icon.text-success  { color: #22c55e !important; }
+
+        .btn-action-icon.text-warning:hover { background: rgba(245, 158, 11, .12); }
+        .btn-action-icon.text-danger:hover  { background: rgba(239, 68, 68, .12); }
+        .btn-action-icon.text-info:hover    { background: rgba(59, 130, 246, .12); }
+        .btn-action-icon.text-primary:hover { background: rgba(15, 118, 110, .12); }
+        .btn-action-icon.text-success:hover { background: rgba(34, 197, 94, .12); }
+
+        .table td .actions-cell {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: nowrap;
+        }
+
+        /* ── Responsive improvements ── */
+        .card-header.d-flex,
+        .card-header.pb-0.d-flex {
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        @media (max-width: 767.98px) {
+            .container-fluid { padding-left: .75rem; padding-right: .75rem; }
+            .card-body { padding: .75rem; }
+            .card-header { padding: .75rem; }
+            .table td, .table th { padding: .5rem .4rem; font-size: .8rem; white-space: nowrap; }
+            .table td p { font-size: .78rem !important; }
+            .navbar-main .input-group.search-group { display: none; }
+            .btn-action-icon { width: 28px; height: 28px; font-size: .78rem; }
+        }
+
+        @media (max-width: 575.98px) {
+            .card-header h6 { font-size: .9rem; }
+            .card-header .btn { font-size: .7rem; padding: .3rem .6rem; }
+        }
     </style>
 
     <?php echo $this->renderSection('css'); ?>
@@ -179,7 +244,7 @@
     <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 " id="sidenav-main">
         <div class="sidenav-header">
             <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
-            <a class="navbar-brand m-0" href="<?php echo route_to('home');  ?>">
+            <a class="navbar-brand m-0" href="<?php echo route_to('home'); ?>">
                 <img src="<?php echo base_url(); ?>/assets/img/logo-ct.png" class="navbar-brand-img h-100" alt="main_logo">
                 <span class="ms-1 font-weight-bold">Escola</span>
             </a>
