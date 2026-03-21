@@ -4,6 +4,9 @@ use App\Controllers\HomeController;
 use App\Controllers\ParentsController;
 use App\Controllers\StudentsController;
 use App\Controllers\TeachersController;
+use App\Controllers\SchoolClassesController;
+use App\Controllers\DisciplinesController;
+use App\Controllers\ClassSchedulesController;
 use CodeIgniter\Router\RouteCollection;
 
 /**
@@ -38,4 +41,29 @@ $routes->group('teachers', static function ($routes) {
 	$routes->get('edit/(:num)', [TeachersController::class, 'edit'], ['as' => 'teachers.edit']);
 	$routes->post('update/(:num)', [TeachersController::class, 'update'], ['as' => 'teachers.update']);
 	$routes->post('delete/(:num)', [TeachersController::class, 'delete'], ['as' => 'teachers.delete']);
+});
+
+$routes->group('classes', static function ($routes) {
+	$routes->get('/', [SchoolClassesController::class, 'index'], ['as' => 'classes.index']);
+	$routes->get('new', [SchoolClassesController::class, 'create'], ['as' => 'classes.create']);
+	$routes->post('create', [SchoolClassesController::class, 'store'], ['as' => 'classes.store']);
+	$routes->get('show/(:num)', [SchoolClassesController::class, 'show'], ['as' => 'classes.show']);
+	$routes->get('edit/(:num)', [SchoolClassesController::class, 'edit'], ['as' => 'classes.edit']);
+	$routes->post('update/(:num)', [SchoolClassesController::class, 'update'], ['as' => 'classes.update']);
+	$routes->post('delete/(:num)', [SchoolClassesController::class, 'delete'], ['as' => 'classes.delete']);
+});
+
+$routes->group('disciplines', static function ($routes) {
+	$routes->get('/', [DisciplinesController::class, 'index'], ['as' => 'disciplines.index']);
+	$routes->get('new', [DisciplinesController::class, 'create'], ['as' => 'disciplines.create']);
+	$routes->post('create', [DisciplinesController::class, 'store'], ['as' => 'disciplines.store']);
+	$routes->get('edit/(:num)', [DisciplinesController::class, 'edit'], ['as' => 'disciplines.edit']);
+	$routes->post('update/(:num)', [DisciplinesController::class, 'update'], ['as' => 'disciplines.update']);
+	$routes->post('delete/(:num)', [DisciplinesController::class, 'delete'], ['as' => 'disciplines.delete']);
+});
+
+$routes->group('class-schedules', static function ($routes) {
+	$routes->get('class/(:num)', [ClassSchedulesController::class, 'index'], ['as' => 'classSchedules.index']);
+	$routes->post('class/(:num)/create', [ClassSchedulesController::class, 'store'], ['as' => 'classSchedules.store']);
+	$routes->post('delete/(:num)', [ClassSchedulesController::class, 'delete'], ['as' => 'classSchedules.delete']);
 });
