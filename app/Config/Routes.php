@@ -10,6 +10,11 @@ use App\Controllers\ClassSchedulesController;
 use App\Controllers\EnrollmentsController;
 use App\Controllers\AttendancesController;
 use App\Controllers\GradesController;
+use App\Controllers\ReportCardsController;
+use App\Controllers\AcademicEventsController;
+use App\Controllers\BooksController;
+use App\Controllers\StudentCardsController;
+use App\Controllers\LoansController;
 use CodeIgniter\Router\RouteCollection;
 
 /**
@@ -91,4 +96,44 @@ $routes->group('grades', static function ($routes) {
 	$routes->get('/', [GradesController::class, 'index'], ['as' => 'grades.index']);
 	$routes->get('students-by-class', [GradesController::class, 'studentsByClass'], ['as' => 'grades.studentsByClass']);
 	$routes->post('save', [GradesController::class, 'save'], ['as' => 'grades.save']);
+});
+
+$routes->group('report-cards', static function ($routes) {
+	$routes->get('/', [ReportCardsController::class, 'index'], ['as' => 'reportCards.index']);
+	$routes->get('students-by-class', [ReportCardsController::class, 'studentsByClass'], ['as' => 'reportCards.studentsByClass']);
+});
+
+$routes->group('academic-events', static function ($routes) {
+	$routes->get('/', [AcademicEventsController::class, 'index'], ['as' => 'academicEvents.index']);
+	$routes->get('new', [AcademicEventsController::class, 'create'], ['as' => 'academicEvents.create']);
+	$routes->post('create', [AcademicEventsController::class, 'store'], ['as' => 'academicEvents.store']);
+	$routes->get('edit/(:num)', [AcademicEventsController::class, 'edit'], ['as' => 'academicEvents.edit']);
+	$routes->post('update/(:num)', [AcademicEventsController::class, 'update'], ['as' => 'academicEvents.update']);
+	$routes->post('delete/(:num)', [AcademicEventsController::class, 'delete'], ['as' => 'academicEvents.delete']);
+});
+
+$routes->group('books', static function ($routes) {
+	$routes->get('/', [BooksController::class, 'index'], ['as' => 'books.index']);
+	$routes->get('new', [BooksController::class, 'create'], ['as' => 'books.create']);
+	$routes->post('create', [BooksController::class, 'store'], ['as' => 'books.store']);
+	$routes->get('edit/(:num)', [BooksController::class, 'edit'], ['as' => 'books.edit']);
+	$routes->post('update/(:num)', [BooksController::class, 'update'], ['as' => 'books.update']);
+	$routes->post('delete/(:num)', [BooksController::class, 'delete'], ['as' => 'books.delete']);
+});
+
+$routes->group('student-cards', static function ($routes) {
+	$routes->get('/', [StudentCardsController::class, 'index'], ['as' => 'studentCards.index']);
+	$routes->get('new', [StudentCardsController::class, 'create'], ['as' => 'studentCards.create']);
+	$routes->post('create', [StudentCardsController::class, 'store'], ['as' => 'studentCards.store']);
+	$routes->get('edit/(:num)', [StudentCardsController::class, 'edit'], ['as' => 'studentCards.edit']);
+	$routes->post('update/(:num)', [StudentCardsController::class, 'update'], ['as' => 'studentCards.update']);
+	$routes->post('delete/(:num)', [StudentCardsController::class, 'delete'], ['as' => 'studentCards.delete']);
+});
+
+$routes->group('loans', static function ($routes) {
+	$routes->get('/', [LoansController::class, 'index'], ['as' => 'loans.index']);
+	$routes->get('new', [LoansController::class, 'create'], ['as' => 'loans.create']);
+	$routes->post('create', [LoansController::class, 'store'], ['as' => 'loans.store']);
+	$routes->post('return/(:num)', [LoansController::class, 'returnBook'], ['as' => 'loans.returnBook']);
+	$routes->post('pay-fine/(:num)', [LoansController::class, 'payFine'], ['as' => 'loans.payFine']);
 });
