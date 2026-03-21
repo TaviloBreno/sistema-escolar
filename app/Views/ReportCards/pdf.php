@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boletim Escolar - <?= esc($report['student']->name); ?></title>
     <style>
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,119 +17,121 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 11px;
-            line-height: 1.5;
-            color: #2c3e50;
-            background-color: #ecf0f1;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            color: #222222;
+            background-color: #f4f6f9;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         .print-container {
             background-color: #fff;
             margin: 20px auto;
-            padding: 0;
             max-width: 210mm;
-            box-shadow: 0 0 0 1px #bdc3c7;
+            min-height: 297mm;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 15mm;
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
-            border-bottom: 4px solid #003d82;
-            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            border-bottom: 3px solid #1D3557;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
         }
 
         .logo-section {
             flex-shrink: 0;
-            width: 90px;
+            width: 80px;
             text-align: center;
         }
 
         .logo-section img {
             max-width: 100%;
             height: auto;
-            max-height: 90px;
+            max-height: 80px;
         }
 
         .school-title {
             flex: 1;
-            text-align: center;
-            padding: 0 20px;
-            border-left: 2px solid #e0e0e0;
-            border-right: 2px solid #e0e0e0;
+            text-align: left;
+            padding-left: 20px;
         }
 
         .school-title h1 {
-            font-size: 20px;
+            font-size: 18pt;
             font-weight: 700;
-            color: #003d82;
-            margin-bottom: 8px;
+            color: #1D3557;
+            margin-bottom: 4px;
+            text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .school-title .subtitle {
-            font-size: 12px;
-            color: #7f8c8d;
-            margin: 4px 0;
-            font-weight: 500;
+            font-size: 9pt;
+            color: #555555;
+            margin: 2px 0;
         }
 
         .document-badge {
-            background-color: #003d82;
+            background-color: #1D3557;
             color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 9pt;
             font-weight: bold;
             display: inline-block;
             margin-top: 8px;
+            text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         .emission-date {
             flex-shrink: 0;
             text-align: right;
-            font-size: 9px;
-            color: #7f8c8d;
-            line-height: 1.6;
+            font-size: 8pt;
+            color: #666666;
+            line-height: 1.4;
         }
 
         .emission-date strong {
             display: block;
-            font-size: 10px;
-            color: #2c3e50;
+            font-size: 9pt;
+            color: #222222;
             margin-top: 4px;
         }
 
         .content {
-            padding: 25px;
+            padding: 0;
         }
 
         .student-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 20px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 15px;
             margin-bottom: 25px;
+            background-color: #f8fafc;
         }
 
         .card-title {
-            font-size: 13px;
+            font-size: 11pt;
             font-weight: 700;
-            color: #003d82;
+            color: #1D3557;
             margin-bottom: 15px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 2px solid #003d82;
-            padding-bottom: 8px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 5px;
         }
 
         .info-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px 20px;
         }
 
         .info-item {
@@ -133,79 +140,82 @@
         }
 
         .info-label {
-            font-size: 9px;
+            font-size: 8pt;
             font-weight: 700;
-            color: #003d82;
+            color: #64748b;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .info-value {
-            font-size: 11px;
-            color: #2c3e50;
-            font-weight: 500;
+            font-size: 10pt;
+            color: #0f172a;
+            font-weight: 600;
             word-break: break-word;
         }
 
         .summary-boxes {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
+            gap: 15px;
             margin-bottom: 25px;
         }
 
         .summary-box {
-            background: linear-gradient(135deg, #003d82 0%, #005fa3 100%);
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            background-color: #ffffff;
+            padding: 12px;
+            border-radius: 4px;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .summary-box.secondary {
-            background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+            background-color: #f8fafc;
         }
 
         .summary-box.warning {
-            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            background-color: #fffbeb;
+            border-color: #fde68a;
         }
+        .summary-box.warning .summary-box-value { color: #b45309; }
 
         .summary-box.danger {
-            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            background-color: #fef2f2;
+            border-color: #fecaca;
         }
+        .summary-box.danger .summary-box-value { color: #b91c1c; }
 
         .summary-box-label {
-            font-size: 9px;
+            font-size: 8pt;
             font-weight: 700;
+            color: #64748b;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            opacity: 0.95;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .summary-box-value {
-            font-size: 18px;
+            font-size: 14pt;
             font-weight: 700;
-            line-height: 1.2;
+            color: #1D3557;
         }
 
         .section-header {
-            font-size: 13px;
+            font-size: 11pt;
             font-weight: 700;
-            color: white;
-            background-color: #003d82;
-            padding: 12px 15px;
-            margin: 20px 0 12px 0;
-            border-radius: 6px 6px 0 0;
+            color: #1D3557;
+            border-bottom: 2px solid #1D3557;
+            padding-bottom: 6px;
+            margin: 20px 0 15px 0;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .table-wrapper {
-            margin-bottom: 20px;
-            border-radius: 0 0 6px 6px;
+            margin-bottom: 25px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
             overflow: hidden;
         }
 
@@ -215,108 +225,108 @@
             background-color: white;
         }
 
-        table thead {
-            background-color: #003d82;
-            color: white;
-        }
-
-        table th {
-            padding: 12px 8px;
+        table thead th {
+            background-color: #f1f5f9;
+            padding: 10px 8px;
             text-align: center;
             font-weight: 700;
-            font-size: 9px;
+            font-size: 8pt;
+            color: #475569;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-right: 1px solid #005fa3;
+            border-bottom: 2px solid #cbd5e1;
+            border-right: 1px solid #e2e8f0;
         }
 
-        table th:last-child {
+        table thead th:last-child {
             border-right: none;
         }
 
-        table td {
-            padding: 11px 8px;
-            border-bottom: 1px solid #e0e0e0;
+        table tbody td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
             text-align: center;
-            font-size: 10px;
+            font-size: 9pt;
+            color: #334155;
         }
 
-        table td:first-child {
+        table tbody td:last-child {
+            border-right: none;
+        }
+
+        table tbody td:first-child {
             text-align: left;
             font-weight: 600;
-            color: #003d82;
-        }
-
-        table tbody tr:nth-child(odd) {
-            background-color: #f8f9fa;
-        }
-
-        table tbody tr:hover {
-            background-color: #ecf0f1;
+            color: #0f172a;
         }
 
         table tbody tr:last-child td {
             border-bottom: none;
         }
 
+        table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
         .badge {
             display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 8pt;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .badge-approved {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            color: #166534;
+            background-color: #dcfce7;
+            border: 1px solid #bbf7d0;
         }
 
         .badge-failed {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+            color: #991b1b;
+            background-color: #fee2e2;
+            border: 1px solid #fecaca;
         }
 
         .badge-pending {
-            background-color: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeeba;
+            color: #854d0e;
+            background-color: #fef9c3;
+            border: 1px solid #fef08a;
         }
 
         .observations-box {
-            background-color: #f8f9fa;
-            border-left: 4px solid #003d82;
+            border: 1px solid #d1d5db;
+            border-left: 4px solid #1D3557;
+            background-color: #f8fafc;
             padding: 15px;
             margin: 20px 0;
             border-radius: 4px;
         }
 
         .observations-title {
-            font-size: 11px;
+            font-size: 10pt;
             font-weight: 700;
-            color: #003d82;
+            color: #1D3557;
             margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .observations-text {
-            font-size: 10px;
+            font-size: 9pt;
             line-height: 1.6;
-            color: #2c3e50;
+            color: #334155;
         }
 
         .signatures {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 2px solid #bdc3c7;
+            margin-top: 50px;
+            padding-top: 20px;
         }
 
         .signature-line {
@@ -324,33 +334,36 @@
         }
 
         .signature-space {
-            border-top: 1px solid #2c3e50;
-            height: 60px;
+            border-top: 1px solid #475569;
+            height: 40px;
             margin-bottom: 8px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .signature-name {
-            font-size: 9px;
+            font-size: 9pt;
             font-weight: 700;
-            color: #2c3e50;
+            color: #0f172a;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
         .signature-role {
-            font-size: 8px;
-            color: #7f8c8d;
+            font-size: 8pt;
+            color: #64748b;
             margin-top: 2px;
         }
 
         .footer {
-            background-color: #f8f9fa;
-            border-top: 2px solid #e0e0e0;
-            padding: 15px 25px;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 15px;
+            margin-top: 30px;
             text-align: center;
-            font-size: 8px;
-            color: #7f8c8d;
-            line-height: 1.6;
+            font-size: 8pt;
+            color: #64748b;
+            line-height: 1.5;
         }
 
         .footer-text {
@@ -358,27 +371,25 @@
         }
 
         .download-info {
-            background-color: #e3f2fd;
-            border: 1px solid #90caf9;
-            padding: 12px 15px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            font-size: 9px;
-            color: #0d47a1;
-            text-align: center;
+            display: none !important;
         }
 
         @media print {
             body {
-                background: white;
+                background-color: #ffffff;
             }
             .print-container {
-                max-width: 100%;
                 margin: 0;
+                padding: 0;
                 box-shadow: none;
+                max-width: 100%;
+                border: none;
             }
             .download-info {
                 display: none;
+            }
+            @page {
+                margin: 1.5cm;
             }
         }
     </style>
