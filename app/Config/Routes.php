@@ -22,6 +22,8 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', [HomeController::class, 'index'], ['as' => 'home']);
 
+service('auth')->routes($routes);
+
 $routes->group('parents', static function ($routes) {
 	$routes->get('/', [ParentsController::class, 'index'], ['as' => 'parents.index']);
 	$routes->get('new', [ParentsController::class, 'create'], ['as' => 'parents.create']);
