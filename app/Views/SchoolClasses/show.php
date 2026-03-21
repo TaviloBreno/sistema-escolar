@@ -53,4 +53,41 @@
     </div>
   </div>
 </div>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card mb-4">
+      <div class="card-header pb-0">
+        <h6 class="mb-0">Alunos da turma</h6>
+      </div>
+      <div class="card-body px-0 pt-0 pb-2">
+        <div class="table-responsive p-0">
+          <table class="table align-items-center mb-0">
+            <thead>
+              <tr>
+                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-3">Codigo</th>
+                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Nome</th>
+                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Matricula</th>
+                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if (empty($students)): ?>
+                <tr><td colspan="4" class="text-center py-4">Nenhum aluno matriculado nesta turma.</td></tr>
+              <?php endif; ?>
+              <?php foreach ($students as $student): ?>
+                <tr>
+                  <td><p class="text-sm mb-0 ms-3"><?= esc($student->code); ?></p></td>
+                  <td><p class="text-sm mb-0"><?= esc($student->name); ?></p></td>
+                  <td><p class="text-sm mb-0"><?= esc($student->enrollment); ?></p></td>
+                  <td><span class="badge bg-gradient-success">Ativo</span></td>
+                </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <?php echo $this->endSection(); ?>
