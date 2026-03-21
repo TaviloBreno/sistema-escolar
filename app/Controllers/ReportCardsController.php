@@ -89,7 +89,7 @@ class ReportCardsController extends BaseController
 
         $filename = 'Boletim_' . preg_replace('/[^a-zA-Z0-9]/', '_', $report['student']->name) . '.pdf';
 
-        $dompdf->stream($filename, ['Attachment' => true]);
+        $dompdf->stream($filename, ['Attachment' => false]);
         return null;
     }
 }
